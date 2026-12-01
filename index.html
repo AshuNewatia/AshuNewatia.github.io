@@ -4,8 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Ashu Newatia | Portfolio</title>
-  <meta name="description" content="Interactive portfolio of Ashu Newatia — Computer Science Undergrad at IIT Indore, Full-Stack & Systems Developer." />
+  <meta name="description" content="Portfolio of Ashu Newatia — Computer Science undergraduate at IIT Indore, full-stack developer, and competitive programmer." />
   <meta name="theme-color" content="#080404" />
+  <link rel="canonical" href="https://ashunewatia.is-a.dev/" />
+  <meta property="og:url" content="https://ashunewatia.is-a.dev/" />
+  <meta property="og:image" content="https://ashunewatia.is-a.dev/image.jpeg" />
+  <meta name="twitter:image" content="https://ashunewatia.is-a.dev/image.jpeg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ashu Newatia",
+    "url": "https://ashunewatia.is-a.dev/",
+    "email": "mailto:govind06092007@gmail.com",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Indore" },
+    "sameAs": ["https://github.com/AshuNewatia"]
+  }
+  </script>
 
   <!-- OpenGraph / Social Link Previews -->
   <meta property="og:title" content="Ashu Newatia | Portfolio" />
@@ -1670,6 +1685,45 @@
       .gate-leaf { transition-duration: 0.35s; }
       .castle-player.playing .castle-eq span { animation: none; height: 9px; }
     }
+
+    /* Portfolio refinement: clear status, calmer hierarchy, and distinct chambers. */
+    .availability-chip {
+      display: inline-flex; align-items: center; gap: .55rem;
+      margin: -.65rem 0 1.15rem; padding: .48rem .78rem;
+      border: 1px solid rgba(120, 190, 135, .38); border-radius: 999px;
+      background: rgba(32, 82, 48, .18); color: #b9e7c2;
+      font: 600 .67rem 'Share Tech Mono', monospace; letter-spacing: .11em;
+    }
+    .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: #8bd49b; box-shadow: 0 0 10px rgba(139,212,155,.8); }
+    .hero-subtitle { line-height: 1.7; }
+    .architecture-strip {
+      display: flex; flex-wrap: wrap; align-items: center; gap: .42rem;
+      margin: .9rem 0 1rem; padding: .78rem .85rem;
+      border: 1px solid rgba(255,170,68,.2); border-radius: 5px;
+      background: linear-gradient(90deg, rgba(194,29,36,.13), rgba(255,170,68,.06));
+      font: .68rem 'Share Tech Mono', monospace; color: var(--parchment-muted);
+    }
+    .architecture-strip span { padding: .28rem .42rem; border: 1px solid rgba(255,170,68,.22); border-radius: 3px; }
+    .architecture-strip i { color: var(--amber-bright); font-style: normal; }
+    #panel-1 .ema-plaque { border-left: 2px solid rgba(255,170,68,.65); }
+    #panel-2 .ema-plaque { border-left: 2px solid rgba(100,170,255,.7); }
+    #panel-2 .ema-title { color: #b9d9ff; }
+    #panel-2 .ema-tag { border-color: rgba(100,170,255,.28); }
+    #panel-3 .lantern-card { box-shadow: 0 14px 38px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,190,100,.08); }
+    #panel-4 .ema-plaque { border-left: 2px solid rgba(210,75,75,.72); }
+    #panel-4 .ema-title { color: #ffb0a8; }
+    #panel-5 .gate-link { transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+    #panel-5 .gate-link:hover { transform: translateY(-3px); border-color: var(--amber-bright); }
+    .nav-item { min-height: 42px; }
+    .nav-item:focus-visible, .hud-btn:focus-visible, .btn-primary:focus-visible, .btn-ghost:focus-visible { outline-offset: 4px; }
+    @media (max-width: 640px) {
+      .availability-chip { font-size: .58rem; letter-spacing: .06em; }
+      .architecture-strip { gap: .3rem; font-size: .61rem; }
+      .architecture-strip span { padding: .24rem .32rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
@@ -1714,10 +1768,6 @@
     <div class="hud-controls">
       <div class="hud-pill" id="depth-meter">LEVEL: 0m</div>
       <div class="hud-pill" id="gravity-meter">GRAVITY: 0°</div>
-      <a class="hud-pill hud-btn" href="./resume.pdf" target="_blank" rel="noopener" title="View Resume PDF">
-        <span>📄</span>
-        <span>RESUME ↗</span>
-      </a>
       <button class="hud-pill hud-btn biwa-btn" id="biwa-shift-btn" aria-label="Shift castle" type="button" title="Pluck Biwa &amp; Reshape Castle &amp; Rotate View (Space)">
         <span>🪕</span>
         <span>SHIFT CASTLE</span>
@@ -1775,13 +1825,14 @@
       <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(0, this)">Pin card</button>
       <div class="level-tag">01 // Hero Page</div>
       <h1 class="hero-title">Ashu Newatia</h1>
-      <p class="hero-subtitle">Computer Science Student @ IIT Indore | Frontend Developer @ CAMC</p>
+      <p class="hero-subtitle">CSE @ IIT Indore <span aria-hidden="true">|</span> Full-Stack Developer <span aria-hidden="true">|</span> Competitive Programmer</p>
+      <div class="availability-chip"><span class="availability-dot"></span> OPEN TO INTERNSHIP &amp; BUILDING OPPORTUNITIES</div>
       <p class="hero-desc">
-        Hi, I'm Ashu—a B.Tech CSE student at IIT Indore (9.04 CPI) who likes building fast web apps, real-time AI voice tools, and clean database systems. Scroll through to see what I've worked on and what I can build next.
+        Hi, I'm Ashu—a Computer Science undergraduate at IIT Indore who enjoys building full-stack products, real-time AI voice tools, and reliable database systems. I turn ideas into thoughtful, practical software and enjoy solving challenging engineering problems.
       </p>
       <div class="hero-actions">
         <button class="btn-primary" type="button" onclick="warpToSection(3)">See My Projects</button>
-        <a class="btn-ghost" href="./resume.pdf" target="_blank" rel="noopener">Resume PDF ↗</a>
+        <a class="btn-ghost" href="mailto:govind06092007@gmail.com?subject=Resume%20Request">Contact for Resume ↗</a>
         <button class="btn-ghost" type="button" onclick="triggerBiwaShift(true)">Pluck Biwa [Space]</button>
         <div class="scroll-cue">
           <span>SCROLL TO TRAVEL</span>
@@ -1797,28 +1848,14 @@
       <div class="level-tag">02 // Who Am I</div>
       <h2 class="section-heading">Who Am I</h2>
       <p class="about-bio">
-        I am a second-year Computer Science and Engineering undergraduate at <strong>IIT Indore</strong> (Roll No. 250001011, <strong>9.04 CPI</strong>). Along with my coursework, I work as a <strong>Frontend Developer</strong> for IIT Indore's <strong>Career Advancement and Mentoring Centre (CAMC)</strong>, keeping the portal's frontend and user-facing features running smoothly and improving them over time.
+        I am a Computer Science and Engineering undergraduate at <strong>IIT Indore</strong>. Alongside my coursework, I work as a <strong>Frontend Developer</strong> for IIT Indore's <strong>Career Advancement and Mentoring Centre (CAMC)</strong>, helping maintain the portal and improve its user-facing experience. I am interested in full-stack engineering, real-time systems, and applied AI.
       </p>
       <div class="ema-grid">
         <div class="ema-plaque">
-          <div class="ema-title">B.Tech CSE · 2025–Present</div>
+          <div class="ema-title">B.Tech · Computer Science</div>
           <div class="ema-tags">
             <span class="ema-tag">IIT Indore</span>
-            <span class="ema-tag">9.04 CPI</span>
-          </div>
-        </div>
-        <div class="ema-plaque">
-          <div class="ema-title">Class 12 · 2025</div>
-          <div class="ema-tags">
-            <span class="ema-tag">CBSE Board</span>
-            <span class="ema-tag">94.4%</span>
-          </div>
-        </div>
-        <div class="ema-plaque">
-          <div class="ema-title">Class 10 · 2023</div>
-          <div class="ema-tags">
-            <span class="ema-tag">CBSE Board</span>
-            <span class="ema-tag">97.2%</span>
+            <span class="ema-tag">2025–Present</span>
           </div>
         </div>
         <div class="ema-plaque">
@@ -1904,6 +1941,9 @@
             <p class="project-desc">
               A spy-themed real-time voice agent using WebRTC and LiveKit for low-latency two-way audio, paired with Deepgram for speech-to-text, Google Gemma for responses, Cartesia TTS for voice output, memory context, and role guardrails.
             </p>
+          </div>
+          <div class="architecture-strip" aria-label="Voice agent pipeline">
+            <span>WebRTC</span><i>→</i><span>LiveKit</span><i>→</i><span>Deepgram</span><i>→</i><span>Gemma</span><i>→</i><span>Cartesia TTS</span>
           </div>
           <div class="project-footer">
             <div class="ema-tags">
@@ -2007,28 +2047,20 @@
       <div class="level-tag">06 // Contact</div>
       <h2 class="section-heading">Let's Build Something</h2>
       <p class="about-bio">
-        Got an idea, an internship opportunity, a hackathon team, or a project you want to build? Drop a message or connect with me below.
+        Have an internship opportunity, a project idea, or want to collaborate? Reach out by email or GitHub. My resume is available on request—please contact me and I'll share the latest copy.
       </p>
       <div class="contact-grid">
-        <a class="gate-link" href="mailto:cse250001011@iiti.ac.in">
-          <span class="gate-platform">College Email</span>
-          <span class="gate-handle">cse250001011@iiti.ac.in</span>
-        </a>
-        <a class="gate-link" href="mailto:govind06092007@gmail.com">
-          <span class="gate-platform">Personal Email</span>
-          <span class="gate-handle">govind06092007@gmail.com</span>
-        </a>
-        <a class="gate-link" href="tel:+919316809967">
-          <span class="gate-platform">Phone</span>
-          <span class="gate-handle">+91-9316809967</span>
+        <a class="gate-link" href="https://www.linkedin.com/in/ashunewatia23/" target="_blank" rel="noopener">
+          <span class="gate-platform">LinkedIn</span>
+          <span class="gate-handle">https://www.linkedin.com/in/ashunewatia23/</span>
         </a>
         <a class="gate-link" href="https://github.com/AshuNewatia" target="_blank" rel="noopener">
           <span class="gate-platform">GitHub</span>
           <span class="gate-handle">github.com/AshuNewatia</span>
         </a>
-        <a class="gate-link" href="https://www.linkedin.com" target="_blank" rel="noopener">
-          <span class="gate-platform">LinkedIn</span>
-          <span class="gate-handle">Ashu Newatia</span>
+        <a class="gate-link" href="mailto:govind06092007@gmail.com?subject=Resume%20Request">
+          <span class="gate-platform">Resume</span>
+          <span class="gate-handle">Available on request · Contact me ↗</span>
         </a>
       </div>
       <div class="loop-notice">
