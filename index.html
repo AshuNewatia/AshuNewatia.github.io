@@ -16,7 +16,7 @@
     "@type": "Person",
     "name": "Ashu Newatia",
     "url": "https://ashunewatia.is-a.dev/",
-    "email": "mailto:govind06092007@gmail.com",
+    "email": "govind06092007@gmail.com",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Indore" },
     "sameAs": ["https://github.com/AshuNewatia"]
   }
@@ -27,11 +27,11 @@
   <meta property="og:description" content="Travel through the gates of a shifting 3D castle to explore full-stack systems, low-latency AI voice agents, and algorithmic engines." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ashu Newatia | Infinity Castle Portfolio" />
+  <meta name="twitter:title" content="Ashu Newatia | Portfolio" />
   <meta name="twitter:description" content="Interactive 3D Infinity Castle portfolio — Full-Stack & Systems Developer @ IIT Indore." />
 
-  <!-- Inline SVG Crimson Hanko Favicon -->
-  <link rel="icon" type="image/svg+xml" href="image.jpeg" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/jpeg" href="image.jpeg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -318,36 +318,8 @@
       font-family: inherit;
     }
 
-    .hanko-seal {
-      width: 42px;
-      height: 42px;
-      border: 2px solid var(--crimson);
-      background: linear-gradient(145deg, rgba(135, 16, 23, 0.5), rgba(75, 8, 12, 0.65));
-      box-shadow: 0 0 20px var(--crimson-glow), inset 0 0 12px rgba(194, 29, 36, 0.45);
-      display: grid;
-      place-items: center;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.06em;
-      color: var(--amber-bright);
-      position: relative;
-      border-radius: 4px;
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
-    }
 
-    .hanko-seal::after {
-      content: '';
-      position: absolute;
-      inset: 3px;
-      border: 1px solid rgba(255, 170, 68, 0.45);
-      pointer-events: none;
-    }
 
-    .monogram:hover .hanko-seal {
-      transform: scale(1.06);
-      box-shadow: 0 0 28px rgba(255, 170, 68, 0.55);
-    }
 
     .monogram-text {
       display: flex;
@@ -402,13 +374,6 @@
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
     }
 
-    .monogram-sub {
-      font-family: 'Share Tech Mono', monospace;
-      font-size: 0.67rem;
-      letter-spacing: 0.16em;
-      color: var(--amber);
-      opacity: 0.88;
-    }
 
     .hud-controls {
       pointer-events: auto;
@@ -1235,7 +1200,6 @@
       .hud-btn, .reading-toggle, .castle-toggle-btn {
         min-height: 44px; min-width: 44px; justify-content: center;
       }
-      .hanko-seal { width: 42px; height: 42px; }
       #panels-stage {
         inset: calc(var(--safe-top) + 61px) calc(var(--safe-right) + 10px)
                calc(var(--safe-bottom) + 65px) calc(var(--safe-left) + 10px);
@@ -1724,12 +1688,298 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
-  </style>
+
+    /* Portfolio polish: navigation, case studies, and chamber hierarchy */
+    .chamber-nav{top:auto;right:50%;bottom:calc(var(--safe-bottom) + 18px);transform:translateX(50%);flex-direction:row;align-items:center;gap:.15rem;padding:.48rem .7rem;border:1px solid rgba(255,190,112,.27);border-radius:999px;background:rgba(10,5,4,.88);box-shadow:0 12px 36px rgba(0,0,0,.5),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    .nav-item{min-height:38px;padding:0 .65rem;gap:.48rem}.nav-item .nav-text{opacity:.72;font-size:.65rem;letter-spacing:.09em}.nav-item:hover .nav-text,.nav-item.active .nav-text{transform:translateY(-1px)}.nav-diamond{width:7px;height:7px}
+    .section-intro{max-width:680px;margin:-.35rem 0 1.1rem;color:rgba(246,236,215,.72);font-size:.88rem;line-height:1.7}
+    .project-details{border:1px solid rgba(255,190,112,.2);border-radius:5px;background:rgba(7,4,3,.38);overflow:hidden}
+    .project-details summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.72rem .85rem;color:var(--amber-bright);font:600 .69rem 'Share Tech Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+    .project-details summary::-webkit-details-marker{display:none}.project-details summary span{font-size:1rem;transition:transform .2s ease}.project-details[open] summary span{transform:rotate(45deg)}
+    .project-detail-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;padding:0 .85rem .9rem}.project-detail-body>div{padding:.7rem;border-left:2px solid rgba(255,170,68,.5);background:rgba(255,170,68,.045)}
+    .project-detail-body b{display:block;margin-bottom:.35rem;color:var(--amber);font:600 .65rem 'Share Tech Mono',monospace;letter-spacing:.08em;text-transform:uppercase}.project-detail-body p{color:rgba(246,236,215,.75);font-size:.76rem;line-height:1.6}
+    .achievement-ribbon{display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;padding:.85rem 1rem;margin:0 0 1rem;border:1px solid rgba(220,95,82,.32);border-radius:5px;background:linear-gradient(100deg,rgba(103,19,22,.22),rgba(255,170,68,.055))}
+    .achievement-ribbon>span:not(.ribbon-divider){color:#ffd0a0;font:700 1.25rem 'Cinzel',serif}.achievement-ribbon b,.achievement-ribbon small{display:block}.achievement-ribbon b{font-size:.76rem;color:var(--parchment)}.achievement-ribbon small{margin-top:.15rem;font-size:.66rem;color:rgba(246,236,215,.62)}.ribbon-divider{width:1px;height:30px;background:rgba(255,190,112,.25);margin:0 .3rem}
+    .contact-cta{display:flex;align-items:center;justify-content:space-between;gap:1.2rem;padding:1.15rem 1.25rem;margin:1rem 0 1.2rem;border:1px solid rgba(255,170,68,.3);border-radius:6px;background:radial-gradient(circle at 0 50%,rgba(194,29,36,.18),transparent 55%),rgba(8,4,4,.4)}
+    .contact-kicker{color:var(--amber);font:.64rem 'Share Tech Mono',monospace;letter-spacing:.14em}.contact-cta h3{margin:.25rem 0;font:600 1.05rem 'Cinzel',serif;color:var(--parchment)}.contact-cta p{max-width:520px;color:rgba(246,236,215,.7);font-size:.78rem;line-height:1.55}.contact-cta .btn-primary{white-space:nowrap;text-decoration:none}
+    .nav-item:focus-visible,.project-details summary:focus-visible{outline:2px solid var(--amber-bright);outline-offset:4px}
+    @media(max-width:1100px),(max-height:540px){.chamber-nav{top:auto;right:auto;left:calc(var(--safe-left) + 10px);bottom:calc(var(--safe-bottom) + 6px);transform:none;flex-direction:row;gap:2px;padding:2px 4px}.nav-item{padding:0}.nav-text{display:none}.contact-cta{align-items:flex-start;flex-direction:column}.achievement-ribbon{gap:.55rem}}
+    @media(max-width:560px){.achievement-ribbon{display:grid;grid-template-columns:auto 1fr}.ribbon-divider{display:none}.project-detail-body{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){.project-details summary span{transition:none}}
+
+
+
+    /* PHASE 1 — portfolio presentation polish */
+    .hero-eyebrow{font:600 .68rem 'Share Tech Mono',monospace;letter-spacing:.2em;color:rgba(255,213,132,.78);margin:0 0 .8rem;text-transform:uppercase}
+    .hero-title{font-size:clamp(2.7rem,7vw,5.1rem);letter-spacing:.015em;line-height:1.02;margin-bottom:.7rem}
+    .hero-subtitle{max-width:760px;line-height:1.65;font-size:clamp(.95rem,1.8vw,1.16rem);color:#ffd18b}
+    .hero-proof{display:flex;align-items:center;gap:1.15rem;margin:-.15rem 0 1.05rem;padding:.72rem 0;border-top:1px solid rgba(255,190,112,.16);border-bottom:1px solid rgba(255,190,112,.16);width:max-content;max-width:100%}
+    .hero-proof span{display:grid;gap:.12rem}.hero-proof b{font:700 1.12rem 'Cinzel',serif;color:var(--amber-bright)}.hero-proof small{font: .61rem 'Share Tech Mono',monospace;letter-spacing:.07em;color:rgba(246,236,215,.65);text-transform:uppercase}.hero-proof i{height:27px;width:1px;background:rgba(255,190,112,.24)}
+    .hero-resume-link{align-self:center;color:rgba(255,213,132,.82);font: .7rem 'Share Tech Mono',monospace;letter-spacing:.07em;text-decoration:none;border-bottom:1px solid rgba(255,190,112,.32);padding-bottom:3px}.hero-resume-link:hover{color:#fff0cf;border-color:var(--amber-bright)}
+    .hero-sound-control{opacity:.72}.hero-sound-control:hover{opacity:1}
+    .section-heading{letter-spacing:.025em;margin-bottom:.55rem}.section-intro{max-width:720px;margin:0 0 1.2rem;color:rgba(246,236,215,.72);font-size:.86rem;line-height:1.75}
+    .ema-grid{gap:1rem}.ema-plaque{padding:1.15rem 1.2rem;background:linear-gradient(145deg,rgba(48,24,13,.78),rgba(13,7,5,.94));border-color:rgba(255,190,112,.24);border-radius:6px;min-height:100%}.ema-title{font-size:.76rem;letter-spacing:.09em}.skill-caption{font-size:.73rem;color:rgba(246,236,215,.58);line-height:1.5;margin:-.2rem 0 .7rem}.ema-tag{padding:.28rem .58rem;font-size:.68rem;background:rgba(255,190,112,.055);border-color:rgba(255,190,112,.2);border-radius:999px}.ema-plaque:hover .ema-tag{background:rgba(255,190,112,.1)}
+    .projects-grid{gap:1.1rem;margin-top:.6rem}.lantern-card{padding:1.35rem;min-height:100%;border-radius:7px;background:linear-gradient(155deg,rgba(37,19,12,.92),rgba(10,6,5,.97));border-color:rgba(255,190,112,.24)}.lantern-card::after{height:3px}.project-num{font-size:.63rem;letter-spacing:.12em;color:#ff7774;margin-bottom:.55rem}.project-title{font-size:1.12rem;line-height:1.4;min-height:3.05rem}.project-desc{font-size:.82rem;line-height:1.72;color:rgba(246,236,215,.78)}.stack-label{font:600 .59rem 'Share Tech Mono',monospace;letter-spacing:.15em;color:rgba(255,190,112,.58)}.project-footer{gap:.55rem;padding-top:.85rem}.project-links{margin-top:.1rem}.project-link{padding:.35rem 0;min-height:32px}.project-details{margin-top:.1rem}.project-detail-body{grid-template-columns:1fr;gap:.5rem}.project-detail-body>div{border-radius:3px}
+    .achievement-ribbon{padding:1rem 1.2rem;border-radius:7px;gap:1rem}.achievement-ribbon>span:not(.ribbon-divider){font-size:1.45rem}.achievement-plaque{position:relative;overflow:hidden}.achievement-plaque::after{content:'';position:absolute;right:-24px;bottom:-35px;width:100px;height:100px;border:1px solid rgba(255,190,112,.09);border-radius:50%;box-shadow:0 0 0 12px rgba(255,190,112,.025),0 0 0 25px rgba(255,190,112,.018);pointer-events:none}.achievement-grid .ema-plaque{padding:1.2rem}.achievement-grid .ema-tag{border-radius:4px;line-height:1.5}
+    @media(max-width:700px){.hero-proof{gap:.75rem}.hero-proof b{font-size:1rem}.hero-proof small{font-size:.54rem}.hero-title{font-size:clamp(2.35rem,11vw,3.5rem)}.hero-actions{align-items:stretch}.hero-resume-link{align-self:flex-start}.hero-sound-control{display:none}.projects-grid{grid-template-columns:1fr}.project-title{min-height:0}.achievement-ribbon{align-items:flex-start}}
+    @media(prefers-reduced-motion:reduce){.ema-plaque,.lantern-card,.btn-primary,.btn-ghost{transition:none}}
+
+  
+/* PHASE 2 — Nakime's control room and interactive destination gates */
+.control-room-trigger{position:fixed;z-index:35;top:22px;left:22px;display:flex;align-items:center;gap:.65rem;padding:.72rem 1rem;border:1px solid rgba(255,190,112,.42);border-radius:4px;background:rgba(12,7,6,.88);color:#ffe2b4;font:600 .68rem 'Share Tech Mono',monospace;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 8px 30px #0008;transition:.25s}
+.control-room-trigger:hover{border-color:#ffd18a;box-shadow:0 0 24px rgba(255,170,68,.24);transform:translateY(-2px)}.control-room-trigger .room-mark{font-size:1.1rem;color:#ffb65d}
+.castle-map-backdrop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(3,2,2,.78);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}.castle-map-backdrop.open{opacity:1;visibility:visible}
+.castle-map{position:relative;width:min(900px,100%);max-height:min(88dvh,760px);overflow:auto;padding:clamp(1.2rem,4vw,2.5rem);border:1px solid rgba(255,190,112,.42);background:radial-gradient(ellipse at 50% 0%,rgba(116,45,20,.35),transparent 55%),linear-gradient(145deg,#1b100d,#080605 75%);box-shadow:0 25px 100px #000c,inset 0 0 55px rgba(255,140,50,.06)}
+.castle-map:before,.castle-map:after{content:'';position:absolute;pointer-events:none;border:1px solid rgba(255,190,112,.13);inset:9px}.castle-map:after{inset:15px;border-color:rgba(255,190,112,.07)}
+.map-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;margin-bottom:1.5rem}.map-kicker{font: .65rem 'Share Tech Mono',monospace;letter-spacing:.2em;color:#d78e48}.map-title{margin:.4rem 0;color:#ffe6c5;font:600 clamp(1.45rem,4vw,2.25rem) 'Cinzel',serif}.map-subtitle{max-width:560px;color:rgba(246,236,215,.65);font-size:.83rem;line-height:1.65}.map-close{position:relative;z-index:2;width:40px;height:40px;border:1px solid #70472f;background:#170d09;color:#ffe0b3;font-size:1.3rem;cursor:pointer}.map-destinations{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.map-gate{position:relative;min-height:125px;padding:1.1rem;text-align:left;border:1px solid rgba(255,190,112,.22);background:linear-gradient(135deg,rgba(56,27,16,.8),rgba(10,6,5,.9));color:#f7e7d0;cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}.map-gate:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gate-accent,#c17b3d);box-shadow:0 0 15px var(--gate-accent,#c17b3d)}.map-gate:hover,.map-gate:focus-visible{transform:translateY(-3px);border-color:var(--gate-accent,#ffbd70);box-shadow:0 10px 28px #0008,0 0 22px color-mix(in srgb,var(--gate-accent,#ffbd70) 20%,transparent);outline:none}.map-gate small{display:block;margin-bottom:.55rem;color:var(--gate-accent,#ffbd70);font:.62rem 'Share Tech Mono',monospace;letter-spacing:.14em}.map-gate strong{display:block;font:600 1.05rem 'Cinzel',serif}.map-gate span{display:block;margin-top:.4rem;color:rgba(246,236,215,.62);font-size:.75rem;line-height:1.5}.map-gate.project{min-height:110px}.map-gate.project strong{font-size:.92rem}.map-divider{position:relative;z-index:1;margin:1.3rem 0 .8rem;color:#d78e48;font:.65rem 'Share Tech Mono',monospace;letter-spacing:.18em;text-transform:uppercase}.map-foot{position:relative;z-index:1;margin-top:1.2rem;color:rgba(246,236,215,.45);font:.62rem 'Share Tech Mono',monospace;letter-spacing:.08em}
+body[data-floor="projects"] #castle-floor-glow,body[data-floor="skills"] #castle-floor-glow,body[data-floor="achievements"] #castle-floor-glow,body[data-floor="contact"] #castle-floor-glow{opacity:1}
+#castle-floor-glow{position:fixed;inset:0;z-index:2;pointer-events:none;opacity:0;transition:background .8s,opacity .5s;background:radial-gradient(ellipse at 50% 80%,rgba(255,140,50,.09),transparent 60%)}body[data-floor="skills"] #castle-floor-glow{background:radial-gradient(ellipse at 50% 80%,rgba(60,150,255,.12),transparent 60%)}body[data-floor="achievements"] #castle-floor-glow{background:radial-gradient(ellipse at 50% 80%,rgba(255,205,80,.13),transparent 60%)}body[data-floor="contact"] #castle-floor-glow{background:radial-gradient(ellipse at 50% 80%,rgba(170,90,180,.12),transparent 60%)}
+@media(max-width:600px){.control-room-trigger{top:12px;left:12px;padding:.6rem .7rem;font-size:.58rem}.map-destinations{grid-template-columns:1fr}.map-gate{min-height:98px}.castle-map{padding:1.2rem}}
+@media(prefers-reduced-motion:reduce){.map-gate,.castle-map-backdrop,.control-room-trigger{transition:none}}
+
+
+/* PHASE 3 — cinematic shoji transitions + collision-free navigation dock */
+:root{--dock-safe-right:clamp(190px,22vw,310px)}
+.chamber-nav{z-index:36;left:50%;right:auto;bottom:calc(var(--safe-bottom) + 18px);transform:translateX(-50%);max-width:calc(100vw - var(--dock-safe-right) - 34px);flex-wrap:nowrap;white-space:nowrap}
+.castle-player{z-index:42;right:max(1rem,var(--safe-right));bottom:max(1rem,var(--safe-bottom))}
+@media(max-width:1100px),(max-height:540px){
+  :root{--dock-safe-right:0px}
+  .chamber-nav{left:calc(var(--safe-left) + 10px);right:calc(var(--safe-right) + 112px);bottom:calc(var(--safe-bottom) + 10px);transform:none;max-width:none;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+  .chamber-nav::-webkit-scrollbar{display:none}
+  .castle-player{right:calc(var(--safe-right) + 8px);bottom:calc(var(--safe-bottom) + 10px);max-width:94px;gap:.2rem}
+}
+@media(max-width:520px){.chamber-nav{left:calc(var(--safe-left) + 6px);right:calc(var(--safe-right) + 76px);gap:0;padding:.22rem}.nav-item{min-width:37px;width:37px;height:40px}.castle-player{right:calc(var(--safe-right) + 6px);padding:2px;min-width:48px;justify-content:center}}
+@media(min-width:1101px) and (max-width:1450px){.chamber-nav{left:calc(50% - 125px);max-width:calc(100vw - 340px)}}
+#shoji-transition{position:fixed;inset:0;z-index:120;display:grid;grid-template-columns:1fr 1fr;perspective:1400px;pointer-events:none;visibility:hidden}
+#shoji-transition.active{visibility:visible}
+#shoji-transition .transition-leaf{position:relative;overflow:hidden;background:linear-gradient(135deg,#160b08,#32190f 48%,#100806);border:1px solid rgba(255,190,112,.38);box-shadow:inset 0 0 70px #000b}
+#shoji-transition .transition-leaf:before{content:'';position:absolute;inset:5%;background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,190,112,.16) 35px 37px),repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,190,112,.16) 35px 37px);border:8px solid rgba(255,190,112,.16)}
+#shoji-transition .transition-leaf:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,173,83,.18),transparent 62%)}
+#shoji-transition .transition-leaf:first-child{transform-origin:left center}
+#shoji-transition .transition-leaf:last-child{transform-origin:right center}
+#shoji-transition.active .transition-leaf:first-child{animation:shoji-open-left .9s cubic-bezier(.7,0,.2,1) forwards}
+#shoji-transition.active .transition-leaf:last-child{animation:shoji-open-right .9s cubic-bezier(.7,0,.2,1) forwards}
+#shoji-transition .transition-caption{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);color:#ffe0b0;font: .72rem 'Share Tech Mono',monospace;letter-spacing:.28em;text-shadow:0 0 20px #ff9c43;white-space:nowrap}
+@keyframes shoji-open-left{0%{transform:rotateY(0)}45%{transform:rotateY(-8deg)}100%{transform:rotateY(-105deg)}}
+@keyframes shoji-open-right{0%{transform:rotateY(0)}45%{transform:rotateY(8deg)}100%{transform:rotateY(105deg)}}
+@media(prefers-reduced-motion:reduce){#shoji-transition.active .transition-leaf{animation-duration:.15s}}
+
+
+/* ==========================================================================
+   FINAL LAYER — layout fixes + UI refresh (overrides earlier phases on purpose)
+   ========================================================================== */
+
+/* ---- HUD: left cluster (monogram + control room) and right controls, no overlaps ---- */
+.hud-top{gap:.75rem}
+.hud-left{pointer-events:auto;display:flex;align-items:center;gap:1rem;min-width:0}
+.monogram{padding:.2rem .35rem .2rem .2rem;border-radius:6px;transition:background .2s ease}
+.monogram:hover{background:rgba(255,170,68,.08)}
+.monogram-icon{width:34px;height:34px;border:1.5px solid rgba(255,190,112,.6);box-shadow:0 0 16px rgba(255,150,50,.25)}
+.control-room-trigger{position:static;z-index:auto;top:auto;left:auto;padding:.5rem .8rem;border-radius:4px;font-size:.66rem;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,213,132,.1)}
+.control-room-trigger:hover,.control-room-trigger[aria-expanded="true"]{border-color:var(--amber-bright);color:#fff0cf}
+.hud-controls{flex-wrap:nowrap;justify-content:flex-end}
+.hud-group{display:inline-flex;gap:.3rem}
+.hud-meter{opacity:.82}
+.hud-pill{font-size:.7rem}
+.hud-btn[aria-pressed="true"]{border-color:var(--amber-bright)}
+
+/* ---- Hero ---- */
+.hero-actions{row-gap:.85rem}
+.hero-actions .scroll-cue{flex:1 0 100%;margin:.55rem 0 0;padding-top:.85rem;border-top:1px dashed rgba(255,170,68,.18)}
+.hero-title{background-size:100% 100%;position:relative}
+.hero-title::after{content:'';display:block;width:min(180px,40%);height:2px;margin-top:.8rem;background:linear-gradient(90deg,var(--crimson),var(--amber-bright),transparent);filter:drop-shadow(0 0 6px var(--amber-glow))}
+.hero-proof span{padding:.1rem .35rem;border-radius:4px;transition:background .2s ease}
+.hero-proof span:hover{background:rgba(255,170,68,.08)}
+.availability-chip{margin:0 0 1.15rem}
+
+/* ---- Cards: aligned heights, calmer tags, consistent spacing ---- */
+.projects-grid{align-items:stretch}
+.lantern-card>div:first-child{flex:1 1 auto}
+.project-title{min-height:0}
+.ema-plaque{display:flex;flex-direction:column}
+.ema-plaque .ema-tags{margin-top:auto}
+.skill-caption{margin:-.1rem 0 .75rem}
+.achievement-grid .ema-tag{white-space:normal;text-align:left}
+.gate-handle{overflow-wrap:anywhere}
+.contact-cta .cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}
+.copy-status{min-width:6.5rem;font:.68rem 'Share Tech Mono',monospace;letter-spacing:.08em;color:#b9e7c2}
+.btn-primary:focus-visible,.btn-ghost:focus-visible,.map-gate:focus-visible,.control-room-trigger:focus-visible,.monogram:focus-visible,.reading-toggle:focus-visible{outline:2px solid var(--amber-bright);outline-offset:3px}
+#shoji-preloader:focus-visible{outline:2px solid var(--amber-bright);outline-offset:-10px}
+
+/* ---- Staggered reveal when a chamber becomes the active one ---- */
+@keyframes chamber-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.shoji-panel.is-active :is(.hero-eyebrow,.hero-title,.hero-subtitle,.hero-proof,.availability-chip,.hero-desc,.hero-actions,.section-heading,.section-intro,.about-bio,.achievement-ribbon,.contact-cta,.loop-notice){animation:chamber-rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.shoji-panel.is-active :is(.ema-plaque,.lantern-card,.gate-link){animation:chamber-rise .6s cubic-bezier(.22,1,.36,1) backwards}
+.shoji-panel.is-active :is(.ema-plaque,.lantern-card,.gate-link):nth-child(2){animation-delay:.07s}
+.shoji-panel.is-active :is(.ema-plaque,.lantern-card,.gate-link):nth-child(3){animation-delay:.14s}
+.shoji-panel.is-active :is(.ema-plaque,.lantern-card,.gate-link):nth-child(4){animation-delay:.21s}
+.shoji-panel.is-active :is(.ema-plaque,.lantern-card,.gate-link):nth-child(5){animation-delay:.28s}
+.shoji-panel.is-active .hero-title{animation-delay:.05s}.shoji-panel.is-active .hero-subtitle{animation-delay:.1s}
+.shoji-panel.is-active .hero-proof{animation-delay:.15s}.shoji-panel.is-active .hero-desc{animation-delay:.2s}.shoji-panel.is-active .hero-actions{animation-delay:.25s}
+
+/* ---- Chamber indicator (new): vertical label under the progress rail ---- */
+.chamber-indicator{position:fixed;z-index:21;left:max(1.05rem,var(--safe-left));top:calc(50% + min(23dvh,140px) + 16px);display:flex;flex-direction:column;align-items:center;gap:.55rem;pointer-events:none;writing-mode:vertical-rl;font:.66rem 'Share Tech Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,213,132,.82);text-shadow:0 2px 10px #000}
+.chamber-indicator .ci-num{color:var(--amber-bright);font-weight:700}
+.chamber-indicator .ci-sep{display:block;width:1px;height:18px;background:linear-gradient(180deg,var(--crimson),var(--amber))}
+.chamber-indicator.flash{animation:ci-flash .9s ease}
+@keyframes ci-flash{0%{opacity:0;transform:translateY(8px)}40%{opacity:1;text-shadow:0 0 14px var(--amber)}100%{opacity:1;transform:none}}
+body.cards-hidden .chamber-indicator{opacity:.9}
+@media (max-width:1100px),(max-height:540px){.chamber-indicator{display:none}}
+
+/* ---- Tablet/mobile HUD: icon-only pills so nothing overflows (761–1100px used to overflow) ---- */
+@media (max-width:1100px),(max-height:540px){
+  .hud-meter{display:none}
+  .biwa-btn span:last-child,#audio-label,#cards-toggle-label{display:none}
+  .hud-btn{min-width:44px}
+  .control-room-trigger{min-height:44px;padding:.4rem .7rem}
+}
+@media (max-width:760px),(max-height:540px){
+  .room-label{display:none}
+  .control-room-trigger{min-width:44px;justify-content:center;padding:.4rem .55rem}
+  .hud-left{gap:.4rem}
+  .hud-controls{gap:4px}
+}
+@media (max-width:520px){
+  #auto-scroll-label{display:none}
+  .hud-group{gap:2px}
+}
+
+/* ---- Bottom dock + music player: keep every piece inside its pill ---- */
+@media (max-width:1100px),(max-height:540px){
+  .castle-player{max-width:none;gap:.35rem}
+  .castle-meta{display:none}
+  .chamber-nav{right:calc(var(--safe-right) + 156px)}
+  #panels-stage{bottom:calc(var(--safe-bottom) + 70px)}
+}
+@media (max-width:520px){
+  .chamber-nav{right:calc(var(--safe-right) + 62px)}
+  .castle-player{min-width:48px}
+}
+@media (max-height:540px) and (orientation:landscape){
+  #panels-stage{inset:calc(var(--safe-top) + 56px) calc(var(--safe-right) + 24px) calc(var(--safe-bottom) + 64px) calc(var(--safe-left) + 24px)}
+  .shoji-panel{max-height:100%}
+}
+
+/* ---- Destination map polish ---- */
+.map-destinations{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.map-gate{min-height:112px}
+.castle-map{scrollbar-width:thin;scrollbar-color:rgba(255,170,68,.45) transparent}
+.map-close{border-radius:4px;transition:border-color .2s ease,background .2s ease}
+.map-close:hover,.map-close:focus-visible{border-color:var(--amber-bright);background:#2a160e}
+.castle-map-backdrop[inert]{pointer-events:none}
+
+/* ---- No-WebGL fallback: ordinary scrolling page ---- */
+html.no-webgl,html.no-webgl body{height:auto;min-height:100%;overflow:auto;user-select:text;overscroll-behavior:auto}
+html.no-webgl :is(#castle-canvas,#cursor-canvas,.vignette,#biwa-flash,.scroll-rail,.chamber-indicator,#castle-floor-glow,.reading-toggle,#depth-meter,#gravity-meter,#cards-toggle-btn,.biwa-btn,#auto-scroll-btn,#auto-speed-btn,.hero-sound-control){display:none!important}
+html.no-webgl body{background:radial-gradient(ellipse at 50% 0%,#3a1c10,var(--bg-void) 70%)}
+html.no-webgl .hud-top{position:sticky;background:rgba(8,4,4,.85);backdrop-filter:blur(10px)}
+html.no-webgl #panels-stage{position:static;display:grid;gap:1.4rem;justify-items:center;padding:1rem 1rem 6rem;pointer-events:auto;perspective:none}
+html.no-webgl .shoji-panel{position:relative;top:auto;left:auto;width:min(100%,900px);max-height:none;overflow:visible;opacity:1!important;pointer-events:auto!important;transform:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .shoji-panel.is-active *{animation:none!important}
+  .chamber-indicator.flash{animation:none}
+}
+
+/* ==========================================================================
+   NAVIGATION AS RIGHT-EDGE COLUMN (desktop) + CINEMATIC ENTRANCE
+   ========================================================================== */
+@media (min-width:1101px) and (min-height:541px){
+  .chamber-nav{left:auto;right:max(1.25rem,var(--safe-right));top:50%;bottom:auto;transform:translateY(-50%);max-width:none;flex-direction:column;align-items:flex-end;gap:.1rem;padding:.7rem .5rem;border-radius:28px;white-space:nowrap}
+  .chamber-nav .nav-item{position:relative;min-height:40px;min-width:36px;padding:0 .4rem;justify-content:flex-end}
+  /* compact: labels appear as tooltips to the left */
+  .chamber-nav .nav-item .nav-text{display:block!important;position:absolute;right:calc(100% + .6rem);top:50%;transform:translate(8px,-50%);opacity:0;pointer-events:none;padding:.35rem .65rem;background:rgba(10,5,4,.94);border:1px solid rgba(255,190,112,.3);border-radius:4px;font-size:.65rem;transition:opacity .2s ease,transform .2s ease}
+  .chamber-nav .nav-item:hover .nav-text,.chamber-nav .nav-item:focus-visible .nav-text{opacity:1;transform:translate(0,-50%);color:var(--amber-bright)}
+  .nav-diamond{width:9px;height:9px}
+  .chamber-nav .nav-item.active .nav-diamond{transform:rotate(45deg) scale(1.3)}
+}
+/* wide screens: show labels inline beside the diamonds */
+@media (min-width:1500px) and (min-height:541px){
+  .chamber-nav{padding:.8rem .85rem .8rem 1.1rem}
+  .chamber-nav .nav-item{gap:.75rem}
+  .chamber-nav .nav-item .nav-text{position:static;transform:none;opacity:.7;pointer-events:auto;padding:0;background:none;border:0;font-size:.66rem;transition:opacity .2s ease,color .2s ease}
+  .chamber-nav .nav-item:hover .nav-text,.chamber-nav .nav-item.active .nav-text,.chamber-nav .nav-item:focus-visible .nav-text{opacity:1;transform:none;color:var(--amber-bright)}
+}
+
+/* ---- Cinematic overlays ---- */
+.cine-bar{position:fixed;left:0;right:0;height:15dvh;background:#000;z-index:95;pointer-events:none;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+.cine-bar.top{top:0;transform:translateY(-101%);box-shadow:0 8px 40px #000}
+.cine-bar.bottom{bottom:0;transform:translateY(101%);box-shadow:0 -8px 40px #000}
+body.cine .cine-bar{transform:none;transition-duration:.9s}
+.cine-title{position:fixed;inset:0;z-index:96;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;text-align:center;pointer-events:none;opacity:0;padding:0 1rem}
+.ct-kicker{font:.72rem 'Share Tech Mono',monospace;letter-spacing:.5em;color:var(--amber);text-indent:.5em}
+.ct-name{font:700 clamp(2rem,6vw,4.2rem) 'Cinzel',serif;letter-spacing:.14em;color:#fff1d6;text-shadow:0 0 40px rgba(255,150,50,.55),0 4px 24px #000}
+.ct-rule{width:min(220px,40vw);height:1px;background:linear-gradient(90deg,transparent,var(--amber-bright),transparent);box-shadow:0 0 12px var(--amber)}
+.ct-sub{font:.7rem 'Share Tech Mono',monospace;letter-spacing:.24em;color:rgba(246,236,215,.75);text-transform:uppercase}
+body.cine .cine-title{animation:cine-title 3.4s .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes cine-title{
+  0%{opacity:0;letter-spacing:.28em;transform:scale(1.03);filter:blur(0)}
+  20%{opacity:1;letter-spacing:.16em;transform:scale(1);filter:blur(0)}
+  78%{opacity:1;letter-spacing:.14em;transform:scale(1);filter:blur(0)}
+  100%{opacity:0;letter-spacing:.14em;transform:scale(.99);filter:blur(0)}
+}
+
+/* ---- Staged reveal after the bars retract (HUD → rail → dock → player → hero) ---- */
+@keyframes hud-in{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+@keyframes dock-in{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes player-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes rail-in{from{opacity:0;transform:translateY(-50%) scaleY(.2)}to{opacity:1;transform:translateY(-50%)}}
+@keyframes stage-in{from{opacity:0}to{opacity:1}}
+body.entered:not(.settled) .hud-top{animation:hud-in .9s cubic-bezier(.22,1,.36,1) 3s backwards}
+body.entered:not(.settled) .chamber-nav{animation:stage-in .6s ease 3.05s backwards}
+body.entered:not(.settled) .chamber-nav .nav-item{animation:dock-in .7s cubic-bezier(.22,1,.36,1) backwards}
+body.entered:not(.settled) .chamber-nav .nav-item:nth-child(1){animation-delay:3.15s}
+body.entered:not(.settled) .chamber-nav .nav-item:nth-child(2){animation-delay:3.23s}
+body.entered:not(.settled) .chamber-nav .nav-item:nth-child(3){animation-delay:3.31s}
+body.entered:not(.settled) .chamber-nav .nav-item:nth-child(4){animation-delay:3.39s}
+body.entered:not(.settled) .chamber-nav .nav-item:nth-child(5){animation-delay:3.47s}
+body.entered:not(.settled) .chamber-nav .nav-item:nth-child(6){animation-delay:3.55s}
+body.entered:not(.settled) .scroll-rail{animation:rail-in .9s cubic-bezier(.22,1,.36,1) 3.1s backwards}
+body.entered:not(.settled) .castle-player{animation:player-in .8s cubic-bezier(.22,1,.36,1) 3.5s backwards}
+body.entered:not(.settled) #panels-stage{animation:stage-in .9s ease 3s backwards}
+body.entered:not(.settled) #panel-0.is-active .hero-eyebrow{animation-delay:3.55s}
+body.entered:not(.settled) #panel-0.is-active .hero-title{animation-delay:3.65s}
+body.entered:not(.settled) #panel-0.is-active .hero-subtitle{animation-delay:3.75s}
+body.entered:not(.settled) #panel-0.is-active .hero-proof{animation-delay:3.85s}
+body.entered:not(.settled) #panel-0.is-active .availability-chip{animation-delay:3.92s}
+body.entered:not(.settled) #panel-0.is-active .hero-desc{animation-delay:4.0s}
+body.entered:not(.settled) #panel-0.is-active .hero-actions{animation-delay:4.1s}
+
+@media (prefers-reduced-motion:reduce){
+  .cine-bar,.cine-title{display:none}
+  body.entered .hud-top,body.entered .chamber-nav,body.entered .chamber-nav .nav-item,body.entered .scroll-rail,body.entered .castle-player,body.entered #panels-stage,body.entered #panel-0 *{animation:none!important}
+}
+html.no-webgl :is(.cine-bar,.cine-title){display:none!important}
+
+/* ==========================================================================
+   PERFORMANCE PASS — fewer blurred layers over the animated WebGL canvas
+   ========================================================================== */
+/* Each HUD pill had its own backdrop blur (8+ live blurs over the moving scene). Their backgrounds are already near-opaque. */
+.hud-pill{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(16,8,6,.9)}
+.control-room-trigger{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,7,6,.92)}
+.shoji-panel{backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.shoji-panel[style*="visibility: hidden"]{will-change:auto}
+/* The cinematic bars only need a shadow while they are on screen */
+.cine-bar{box-shadow:none!important}
+body.cine .cine-bar.top{box-shadow:0 6px 24px #000!important}
+body.cine .cine-bar.bottom{box-shadow:0 -6px 24px #000!important}
+body:not(.cine) .cine-bar,body:not(.cine) .cine-title{visibility:hidden;transition:transform 1.1s cubic-bezier(.77,0,.18,1),visibility 0s linear 1.2s}
+/* While the cinematic runs, keep the card stage out of the compositor entirely */
+body.cine #panels-stage{visibility:hidden}
+/* Auto lite mode (set by the frame-time watcher when frames stay slow) */
+html.perf-lite .shoji-panel,html.perf-lite .chamber-nav,html.perf-lite .castle-player,html.perf-lite .castle-map-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.perf-lite .shoji-panel{background:linear-gradient(155deg,rgba(32,16,10,.96),rgba(12,6,5,.98))}
+html.perf-lite .ema-plaque,html.perf-lite .lantern-card,html.perf-lite .gate-link,html.perf-lite .hud-pill{box-shadow:none}
+html.perf-lite .shoji-panel.is-active *{animation:none!important}
+html.perf-lite #castle-floor-glow,html.perf-lite .vignette{display:none}
+html.perf-lite .castle-toggle-btn::after{display:none}
+</style>
 </head>
 <body>
+  <div id="shoji-transition" aria-hidden="true"><div class="transition-leaf"></div><div class="transition-leaf"></div><div class="transition-caption">THE CASTLE IS REARRANGING</div></div>
 
   <!-- Full-Screen Sliding Shoji Gate Preloader -->
-  <div id="shoji-preloader" title="Click to open gates &amp; enable Biwa sound">
+  <div id="shoji-preloader" role="button" tabindex="0" aria-label="Open the castle gates and enable sound" title="Click or press Enter to open the gates &amp; enable Biwa sound">
     <div class="gate-leaf left"></div>
     <div class="gate-leaf right"></div>
     <div class="gate-seam-glow"></div>
@@ -1739,7 +1989,7 @@
       <div class="preloader-bar-wrap">
         <div class="preloader-bar" id="preloader-bar"></div>
       </div>
-      <div class="preloader-hint" id="preloader-hint">SUMMONING CHAMBERS... CLICK TO ENTER</div>
+      <div class="preloader-hint" id="preloader-hint">SUMMONING CHAMBERS… CLICK OR PRESS ENTER</div>
     </div>
   </div>
 
@@ -1751,6 +2001,10 @@
 
   <div class="vignette"></div>
   <div id="biwa-flash"></div>
+  <!-- Cinematic entrance overlays -->
+  <div class="cine-bar top" aria-hidden="true"></div>
+  <div class="cine-bar bottom" aria-hidden="true"></div>
+  <div class="cine-title" aria-hidden="true"><span class="ct-kicker">INFINITY CASTLE</span><span class="ct-name">Ashu Newatia</span><span class="ct-rule"></span><span class="ct-sub">Full-Stack · Systems · Competitive Programming</span></div>
   <!-- Left-Edge Loop Progress Rail -->
   <div class="scroll-rail" aria-hidden="true">
     <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
@@ -1758,27 +2012,32 @@
 
   <!-- Minimal HUD -->
   <header class="hud-top">
+    <div class="hud-left">
     <button type="button" class="monogram" onclick="warpToSection(0)" title="Return to Entrance">
       <img src="image.jpeg" alt="Ashu Newatia" class="monogram-icon" />
       <span class="monogram-text">
         <span class="monogram-title">Ashu Newatia</span>
       </span>
     </button>
+    <button class="control-room-trigger" id="control-room-open" type="button" aria-haspopup="dialog" aria-controls="castle-map-dialog"><span class="room-mark" aria-hidden="true">✧</span> <span class="room-label">Nakime's Control Room</span></button>
+    </div>
 
     <div class="hud-controls">
-      <div class="hud-pill" id="depth-meter">LEVEL: 0m</div>
-      <div class="hud-pill" id="gravity-meter">GRAVITY: 0°</div>
+      <div class="hud-pill hud-meter" id="depth-meter" aria-hidden="true">LEVEL: 0m</div>
+      <div class="hud-pill hud-meter" id="gravity-meter" aria-hidden="true">GRAVITY: 0°</div>
       <button class="hud-pill hud-btn biwa-btn" id="biwa-shift-btn" aria-label="Shift castle" type="button" title="Pluck Biwa &amp; Reshape Castle &amp; Rotate View (Space)">
         <span>🪕</span>
         <span>SHIFT CASTLE</span>
       </button>
-      <button class="hud-pill hud-btn" id="auto-scroll-btn" type="button" aria-pressed="false" title="Toggle fixed-speed auto scroll">
-  <span id="auto-scroll-icon">⏬</span>
-  <span id="auto-scroll-label">AUTO: OFF</span>
-</button>
-<button class="hud-pill hud-btn" id="auto-speed-btn" type="button" aria-label="Cycle auto scroll speed" title="Cycle auto scroll speed (1x / 2x / 3x)">
-  <span id="auto-speed-label">1x</span>
-</button>
+      <div class="hud-group auto-group" role="group" aria-label="Auto scroll">
+        <button class="hud-pill hud-btn" id="auto-scroll-btn" type="button" aria-pressed="false" title="Toggle auto scroll">
+          <span id="auto-scroll-icon" aria-hidden="true">⏬</span>
+          <span id="auto-scroll-label">AUTO: OFF</span>
+        </button>
+        <button class="hud-pill hud-btn" id="auto-speed-btn" type="button" aria-label="Auto scroll speed 1x" title="Cycle auto scroll speed (1x–5x)">
+          <span id="auto-speed-label">1x</span>
+        </button>
+      </div>
       <button class="hud-pill hud-btn" id="audio-toggle" type="button" aria-label="Toggle Biwa &amp; Ambient Sound">
         <span id="audio-icon">🔇</span>
         <span id="audio-label">SOUND: OFF</span>
@@ -1818,22 +2077,49 @@
     </button>
   </nav>
 
+
+<div id="castle-floor-glow" aria-hidden="true"></div>
+<div class="chamber-indicator" id="chamber-indicator" aria-live="polite" aria-atomic="true"><span class="ci-num" id="ci-num">01</span><span class="ci-sep" aria-hidden="true"></span><span class="ci-name" id="ci-name">Hero</span></div>
+<div class="castle-map-backdrop" id="castle-map-backdrop" aria-hidden="true" inert>
+  <section class="castle-map" id="castle-map-dialog" role="dialog" aria-modal="true" aria-labelledby="map-title" tabindex="-1">
+    <header class="map-head"><div><div class="map-kicker">INFINITY CASTLE // DESTINATION SELECTOR</div><h2 class="map-title" id="map-title">Choose Your Destination</h2><p class="map-subtitle">Every chamber leads to a different part of my work. Select a gate and let the castle rearrange around you.</p></div><button class="map-close" id="control-room-close" type="button" aria-label="Close destination map">×</button></header>
+    <div class="map-destinations">
+      <button class="map-gate" style="--gate-accent:#e7a45d" data-destination="0"><small>GATE 01 // INTRODUCTION</small><strong>The Entrance Hall</strong><span>Meet the developer behind the castle.</span></button>
+      <button class="map-gate" style="--gate-accent:#d9b27c" data-destination="1"><small>GATE 02 // PROFILE</small><strong>Who Am I</strong><span>Education, campus roles and what drives me.</span></button>
+      <button class="map-gate" style="--gate-accent:#70b8ef" data-destination="2"><small>GATE 03 // ARSENAL</small><strong>Skills &amp; Technologies</strong><span>Explore the tools and systems I work with.</span></button>
+      <button class="map-gate" style="--gate-accent:#e58a55" data-destination="3"><small>GATE 04 // WORKSHOP</small><strong>Project Chambers</strong><span>Enter individual project rooms and case studies.</span></button>
+      <button class="map-gate" style="--gate-accent:#e9c66f" data-destination="4"><small>GATE 05 // HALL OF RECORDS</small><strong>Achievements</strong><span>Competitive programming and Olympiad milestones.</span></button>
+      <button class="map-gate" style="--gate-accent:#bd91dc" data-destination="5"><small>GATE 06 // OUTBOUND</small><strong>Contact Chamber</strong><span>Start a conversation or request my resume.</span></button>
+    </div>
+    <div class="map-divider">Featured project gates</div>
+    <div class="map-destinations">
+      <button class="map-gate project" data-project="0" style="--gate-accent:#e58a55"><small>PROJECT GATE // 01</small><strong>Real-Time AI Voice Agent</strong><span>Open its engineering case study.</span></button>
+      <button class="map-gate project" data-project="1" style="--gate-accent:#70b8ef"><small>PROJECT GATE // 02</small><strong>Campus Flow</strong><span>Explore the collaborative workspace.</span></button>
+      <button class="map-gate project" data-project="2" style="--gate-accent:#e9c66f"><small>PROJECT GATE // 03</small><strong>Institute Transit Database</strong><span>Explore the relational booking system.</span></button>
+    </div>
+    <p class="map-foot">TIP: PRESS 1–6 TO JUMP BETWEEN CHAMBERS, OR ESC TO CLOSE THIS MAP.</p>
+  </section>
+</div>
+
   <!-- Floating Ornate Shoji Panels -->
   <main id="panels-stage">
     <!-- 1) HERO PAGE -->
     <section class="shoji-panel" id="panel-0">
       <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(0, this)">Pin card</button>
       <div class="level-tag">01 // Hero Page</div>
+      <p class="hero-eyebrow">COMPUTER SCIENCE · ENGINEERING · PROBLEM SOLVING</p>
       <h1 class="hero-title">Ashu Newatia</h1>
       <p class="hero-subtitle">CSE @ IIT Indore <span aria-hidden="true">|</span> Full-Stack Developer <span aria-hidden="true">|</span> Competitive Programmer</p>
+      <div class="hero-proof" aria-label="Selected profile highlights"><span><b>1630</b><small>Codeforces peak</small></span><i></i><span><b>3</b><small>Featured projects</small></span><i></i><span><b>IIT</b><small>Indore · CSE</small></span></div>
       <div class="availability-chip"><span class="availability-dot"></span> OPEN TO INTERNSHIP &amp; BUILDING OPPORTUNITIES</div>
       <p class="hero-desc">
         Hi, I'm Ashu—a Computer Science undergraduate at IIT Indore who enjoys building full-stack products, real-time AI voice tools, and reliable database systems. I turn ideas into thoughtful, practical software and enjoy solving challenging engineering problems.
       </p>
       <div class="hero-actions">
-        <button class="btn-primary" type="button" onclick="warpToSection(3)">See My Projects</button>
-        <a class="btn-ghost" href="mailto:govind06092007@gmail.com?subject=Resume%20Request">Contact for Resume ↗</a>
-        <button class="btn-ghost" type="button" onclick="triggerBiwaShift(true)">Pluck Biwa [Space]</button>
+        <button class="btn-primary" type="button" onclick="warpToSection(3)">Explore Projects <span aria-hidden="true">↗</span></button>
+        <button class="btn-ghost" type="button" onclick="warpToSection(5)">Get in Touch</button>
+        <a class="hero-resume-link" href="mailto:govind06092007@gmail.com?subject=Resume%20Request">Request resume ↗</a>
+        <button class="btn-ghost hero-sound-control" type="button" onclick="triggerBiwaShift(true)">Pluck Biwa [Space]</button>
         <div class="scroll-cue">
           <span>SCROLL TO TRAVEL</span>
           <span class="scroll-arrow" aria-hidden="true">▼</span>
@@ -1876,9 +2162,10 @@
       <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(2, this)">Pin card</button>
       <div class="level-tag">03 // Skills and Expertise</div>
       <h2 class="section-heading">Skills and Expertise</h2>
+      <p class="section-intro">Technologies I use to build interfaces, backend services, real-time systems, and practical software. Grouped by their role in my workflow.</p>
       <div class="ema-grid">
         <div class="ema-plaque">
-          <div class="ema-title">Languages</div>
+          <div class="ema-title">01 / Languages</div><p class="skill-caption">Core programming and web foundations</p>
           <div class="ema-tags">
             <span class="ema-tag">C++</span>
             <span class="ema-tag">JavaScript</span>
@@ -1888,7 +2175,7 @@
           </div>
         </div>
         <div class="ema-plaque">
-          <div class="ema-title">Frontend</div>
+          <div class="ema-title">02 / Frontend</div><p class="skill-caption">Interfaces and interactive experiences</p>
           <div class="ema-tags">
             <span class="ema-tag">React.js</span>
             <span class="ema-tag">Next.js</span>
@@ -1897,7 +2184,7 @@
           </div>
         </div>
         <div class="ema-plaque">
-          <div class="ema-title">Backend &amp; Databases</div>
+          <div class="ema-title">03 / Backend &amp; Data</div><p class="skill-caption">APIs, persistence, and real-time communication</p>
           <div class="ema-tags">
             <span class="ema-tag">Node.js</span>
             <span class="ema-tag">Express.js</span>
@@ -1908,7 +2195,7 @@
           </div>
         </div>
         <div class="ema-plaque">
-          <div class="ema-title">AI &amp; Tools</div>
+          <div class="ema-title">04 / AI &amp; Tooling</div><p class="skill-caption">Model integration and developer workflow</p>
           <div class="ema-tags">
             <span class="ema-tag">Google Gemma</span>
             <span class="ema-tag">WebRTC</span>
@@ -1919,7 +2206,7 @@
           </div>
         </div>
         <div class="ema-plaque">
-          <div class="ema-title">Key Courses</div>
+          <div class="ema-title">05 / Coursework</div><p class="skill-caption">Mathematical foundations</p>
           <div class="ema-tags">
             <span class="ema-tag">Linear Algebra</span>
             <span class="ema-tag">Basic Calculus</span>
@@ -1932,20 +2219,23 @@
     <section class="shoji-panel" id="panel-3">
       <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(3, this)">Pin card</button>
       <div class="level-tag">04 // Projects</div>
-      <h2 class="section-heading">Projects</h2>
+      <h2 class="section-heading">Selected Projects</h2>
+      <p class="section-intro">A selection of systems and products I've worked on. Open a case study to see the engineering focus behind each build.</p>
       <div class="projects-grid">
         <article class="lantern-card">
           <div>
             <div class="project-num">OCT 2026–PRESENT // VOICE AI</div>
-            <h3 class="project-title">Mission Impossible Spy Terminal: AI Voice Agent</h3>
+            <h3 class="project-title">Real-Time AI Voice Agent</h3>
             <p class="project-desc">
-              A spy-themed real-time voice agent using WebRTC and LiveKit for low-latency two-way audio, paired with Deepgram for speech-to-text, Google Gemma for responses, Cartesia TTS for voice output, memory context, and role guardrails.
+              A real-time conversational voice agent built around low-latency two-way audio. It combines WebRTC and LiveKit with speech recognition, an LLM response layer, text-to-speech, conversational context, and role guardrails.
             </p>
           </div>
           <div class="architecture-strip" aria-label="Voice agent pipeline">
             <span>WebRTC</span><i>→</i><span>LiveKit</span><i>→</i><span>Deepgram</span><i>→</i><span>Gemma</span><i>→</i><span>Cartesia TTS</span>
           </div>
+          <details class="project-details"><summary>Explore system details <span aria-hidden="true">＋</span></summary><div class="project-detail-body"><div><b>Core focus</b><p>Real-time audio transport, speech-to-text, language-model responses, and speech synthesis.</p></div><div><b>System flow</b><p>Audio input → LiveKit session → transcription → model response → generated speech.</p></div><div><b>Engineering themes</b><p>Low-latency interaction, conversational context, and role-aware response constraints.</p></div></div></details>
           <div class="project-footer">
+            <span class="stack-label">TECH STACK</span>
             <div class="ema-tags">
               <span class="ema-tag">WebRTC</span>
               <span class="ema-tag">LiveKit</span>
@@ -1967,8 +2257,8 @@
               A team workspace with GitHub syncing via Octokit, webhooks, and atomic upserts; live Kanban boards powered by Socket.IO rooms, optimistic UI, JWT auth, and three-tier access control; plus PDF and CSV report exports.
             </p>
           </div>
-          <div class="project-footer">
-            <div class="ema-tags">
+          <details class="project-details"><summary>Explore project details <span aria-hidden="true">＋</span></summary><div class="project-detail-body"><div><b>Project focus</b><p>A collaborative workspace centered on real-time interaction and shared project workflows.</p></div><div><b>Technology roles</b><p>React.js for the interface; Node.js and Express.js for backend services; MongoDB for persistence; Socket.IO for real-time communication.</p></div><div><b>Additional tooling</b><p>Octokit, JWT, and PDFKit are part of the listed project stack.</p></div></div></details>
+          <div class="project-footer"><span class="stack-label">TECH STACK</span><div class="ema-tags">
               <span class="ema-tag">React.js</span>
               <span class="ema-tag">Node.js</span>
               <span class="ema-tag">Express.js</span>
@@ -1992,8 +2282,8 @@
               A structured database and backend system for campus routes, trip requests, seat bookings, and schedule checks built with clean relational schema design.
             </p>
           </div>
-          <div class="project-footer">
-            <div class="ema-tags">
+          <details class="project-details"><summary>Explore project details <span aria-hidden="true">＋</span></summary><div class="project-detail-body"><div><b>Project focus</b><p>An institute transit and booking system backed by a relational database.</p></div><div><b>Technical focus</b><p>PostgreSQL schema design, entity-relationship modelling, and backend integration.</p></div><div><b>Stack</b><p>PostgreSQL, Express.js, and Node.js.</p></div></div></details>
+          <div class="project-footer"><span class="stack-label">TECH STACK</span><div class="ema-tags">
               <span class="ema-tag">PostgreSQL</span>
               <span class="ema-tag">Express.js</span>
               <span class="ema-tag">Node.js</span>
@@ -2011,26 +2301,28 @@
     <section class="shoji-panel" id="panel-4">
       <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(4, this)">Pin card</button>
       <div class="level-tag">05 // Achievements</div>
-      <h2 class="section-heading">Achievements &amp; Responsibilities</h2>
-      <div class="ema-grid">
-        <div class="ema-plaque">
-          <div class="ema-title">Competitions &amp; Rankings</div>
+      <h2 class="section-heading">Achievements &amp; Leadership</h2>
+      <p class="section-intro">A snapshot of competitive programming, Olympiad qualifications, and contributions to the campus developer community.</p>
+      <div class="achievement-ribbon"><span>1630</span><div><b>Codeforces Expert</b><small>Peak rating · 2026</small></div><span class="ribbon-divider"></span><span>2024–25</span><div><b>Olympiad qualifications</b><small>IOQM · NSEA · NSEP</small></div></div>
+      <div class="ema-grid achievement-grid">
+        <div class="ema-plaque achievement-plaque">
+          <div class="ema-title">01 / Competitions &amp; Rankings</div>
           <div class="ema-tags">
             <span class="ema-tag">Codeforces Max Rating: 1630 (Expert, 2026)</span>
             <span class="ema-tag">SRMC Stage 2 · AIR 76 (2026)</span>
             <span class="ema-tag">Optiver Integral Cup Stage 2 · AIR 220 (2026)</span>
           </div>
         </div>
-        <div class="ema-plaque">
-          <div class="ema-title">Olympiads</div>
+        <div class="ema-plaque achievement-plaque">
+          <div class="ema-title">02 / Olympiads</div>
           <div class="ema-tags">
             <span class="ema-tag">IOQM Qualified (2024, 2025)</span>
             <span class="ema-tag">NSEA Qualified (2024)</span>
             <span class="ema-tag">NSEP Qualified (2025)</span>
           </div>
         </div>
-        <div class="ema-plaque">
-          <div class="ema-title">Club &amp; Community Roles</div>
+        <div class="ema-plaque achievement-plaque">
+          <div class="ema-title">03 / Club &amp; Community Roles</div>
           <div class="ema-tags">
             <span class="ema-tag">Domain Lead, GDG on Campus IIT Indore (Feb 2026–Present)</span>
             <span class="ema-tag">Volunteer, The Programming Club (Feb 2026–Present)</span>
@@ -2050,9 +2342,9 @@
         Have an internship opportunity, a project idea, or want to collaborate? Reach out by email or GitHub. My resume is available on request—please contact me and I'll share the latest copy.
       </p>
       <div class="contact-grid">
-        <a class="gate-link" href="https://www.linkedin.com/in/ashunewatia23/" target="_blank" rel="noopener">
-          <span class="gate-platform">LinkedIn</span>
-          <span class="gate-handle">https://www.linkedin.com/in/ashunewatia23/</span>
+        <a class="gate-link" href="mailto:govind06092007@gmail.com">
+          <span class="gate-platform">Personal Email</span>
+          <span class="gate-handle">govind06092007@gmail.com</span>
         </a>
         <a class="gate-link" href="https://github.com/AshuNewatia" target="_blank" rel="noopener">
           <span class="gate-platform">GitHub</span>
@@ -2063,14 +2355,14 @@
           <span class="gate-handle">Available on request · Contact me ↗</span>
         </a>
       </div>
+      <div class="contact-cta"><div><span class="contact-kicker">HAVE A ROLE OR IDEA IN MIND?</span><h3>Let's start a conversation.</h3><p>For internship enquiries, collaborations, or a copy of my resume, send me a message.</p></div><div class="cta-actions"><a class="btn-primary" href="mailto:govind06092007@gmail.com?subject=Portfolio%20Enquiry">Send an email ↗</a><button class="btn-ghost" id="copy-email" type="button" data-email="govind06092007@gmail.com">Copy email</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div></div>
       <div class="loop-notice">
         <span>∞ INFINITE CASTLE LOOP ACTIVE — KEEP SCROLLING TO RE-ENTER UPPER CHAMBERS</span>
-        <span>▼</span>
+        <span aria-hidden="true">▼</span>
       </div>
     </section>
   </main>
 
- <!-- Bottom-Right Looping Music Player -->
   <!-- Bottom-Right Looping Music Player -->
   <aside class="castle-player" id="castlePlayer" aria-label="Infinity Castle Theme Player">
     <button
@@ -2121,12 +2413,31 @@
       />
     </div>
 
-    <audio id="castleAudio" src="infinity-castle-theme.mp3" loop preload="none"></audio>
+    <audio id="castleAudio" src="infinity-castle-theme.mp3" loop preload="auto"></audio>
   </aside>
 
-  <!-- Paste your existing Three.js, Biwa audio, cursor trail & scroll scripts below -->
-    <!-- Three.js CDN -->
+  <!-- Three.js (pinned) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    // Graceful fallback: if three.js or WebGL is unavailable, show the cards as a normal scrolling page.
+    (function () {
+      var ok = typeof THREE !== 'undefined';
+      if (ok) {
+        try {
+          var c = document.createElement('canvas');
+          ok = !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+        } catch (e) { ok = false; }
+      }
+      if (ok) return;
+      document.documentElement.classList.add('no-webgl');
+      window.warpToSection = function (i) {
+        var p = document.getElementById('panel-' + i);
+        if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+      window.toggleReading = function () {};
+      window.triggerBiwaShift = function () {};
+    })();
+  </script>
 
   <script>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2155,6 +2466,7 @@
           if (!panel) return;
           panel.style.pointerEvents = 'none';
           panel.inert = true;
+          if (typeof panelCache !== 'undefined') { const pc = panelCache[panels.indexOf(panel)]; if (pc) pc.pe = 'none'; }
         });
       }
     }
@@ -2247,13 +2559,12 @@
     }
 
     let autoScrollEnabled = false;
-const AUTO_SCROLL_SPEED = 0.14; // Fixed scroll units per second
 
 const autoScrollBtn = document.getElementById('auto-scroll-btn');
 const autoScrollIcon = document.getElementById('auto-scroll-icon');
 const autoScrollLabel = document.getElementById('auto-scroll-label');
 
-const BASE_AUTO_SCROLL_SPEED = 0.14; // 1x = 0.14, 2x = 0.28, 3x = 0.42
+const BASE_AUTO_SCROLL_SPEED = 0.14; // 1x = 0.14 … 5x = 0.70 (fractions of a section per second)
 const AUTO_SPEED_MULTIPLIERS = [1, 2, 3, 4, 5];
 let speedIndex = 0;
 
@@ -2276,7 +2587,7 @@ function syncSpeedUI() {
 autoSpeedBtn?.addEventListener('click', () => {
   speedIndex = (speedIndex + 1) % AUTO_SPEED_MULTIPLIERS.length;
   syncSpeedUI();
-  // Optional: automatically turn auto-scroll ON when clicking speed-up
+  // Changing speed also starts auto-scroll if it was off
   if (!autoScrollEnabled) setAutoScroll(true);
 });
 
@@ -2297,17 +2608,13 @@ autoScrollBtn?.addEventListener('click', () => {
   setAutoScroll(!autoScrollEnabled);
 });
 
-// Pause auto-scroll if the user manually wheels or jumps chambers
-window.addEventListener('wheel', () => {
-  if (autoScrollEnabled) setAutoScroll(false);
-}, { passive: true });
+// Manual input (wheel, touch, keys) and chamber jumps pause auto-scroll — see scrollByInput() and warpToSection().
+window.stopAutoScroll = () => { if (autoScrollEnabled) setAutoScroll(false); };
 
-const originalWarpToSection = window.warpToSection;
-if (typeof originalWarpToSection === 'function') {
-  window.warpToSection = function (...args) {
-    if (autoScrollEnabled) setAutoScroll(false);
-    return originalWarpToSection.apply(this, args);
-  };
+// True while the destination map dialog is open (the 3D scene must not react underneath it)
+const mapBackdropEl = document.getElementById('castle-map-backdrop');
+function isMapOpen() {
+  return mapBackdropEl?.classList.contains('open') === true;
 }
 
     // ==========================================
@@ -2317,6 +2624,8 @@ if (typeof originalWarpToSection === 'function') {
     const preloaderBar = document.getElementById('preloader-bar');
     const preloaderHint = document.getElementById('preloader-hint');
     let preloaderOpened = false;
+    let entranceStart = null; // set when the gates open; drives the camera dolly-in
+    let entranceStartElapsed = null;
 
     function openShojiPreloader(userClicked = false) {
       if (preloaderOpened) return;
@@ -2324,9 +2633,29 @@ if (typeof originalWarpToSection === 'function') {
       preloaderBar.style.width = '100%';
       preloaderHint.textContent = 'GATES OPENING...';
 
-      if (userClicked) setAudioState(true, true);
+      if (userClicked) {
+        setAudioState(true, false);
+        lastBiwaPulseElapsed = clock.elapsedTime;
+        playBiwaPluck();
+        const playerBtn = document.getElementById('castleToggleBtn');
+        const castleAudioEl = document.getElementById('castleAudio');
+        if (castleAudioEl && castleAudioEl.paused) {
+          if (playerBtn) playerBtn.click();
+          else castleAudioEl.play().catch(() => {});
+        }
+      }
 
       preloader.classList.add('opened');
+      document.body.classList.add('entered');
+      if (!prefersReducedMotion) {
+        entranceStart = performance.now();
+        entranceStartElapsed = clock.elapsedTime;
+        document.body.classList.add('cine');
+        setTimeout(() => document.body.classList.remove('cine'), 4000);
+        setTimeout(() => document.body.classList.add('settled'), 6500);
+      } else {
+        document.body.classList.add('settled');
+      }
       if (!prefersReducedMotion) {
         const flash = document.getElementById('biwa-flash');
         flash.classList.add('active');
@@ -2335,12 +2664,27 @@ if (typeof originalWarpToSection === 'function') {
     }
 
     preloader.addEventListener('click', () => openShojiPreloader(true));
+    preloader.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShojiPreloader(true); }
+    });
+    function skipCinematicIntro() {
+      if (!preloaderOpened || !document.body.classList.contains('cine')) return;
+      document.body.classList.remove('cine');
+      document.body.classList.add('settled');
+      entranceStart = performance.now() - 4000;
+      entranceStartElapsed = clock.elapsedTime - 4;
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') skipCinematicIntro();
+    });
+    preloader.focus({ preventScroll: true });
 
     requestAnimationFrame(() => { preloaderBar.style.width = '82%'; });
-    window.addEventListener('load', () => {
-      preloaderBar.style.width = '100%';
-      setTimeout(() => openShojiPreloader(false), prefersReducedMotion ? 250 : 950);
-    });
+window.addEventListener('load', () => {
+  preloaderBar.style.width = '100%';
+  preloaderHint.textContent = 'READY — CLICK OR PRESS ENTER TO OPEN GATES';
+});
 
     // ==========================================
     // 3. GLOWING BIWA-STRING CURSOR TRAIL
@@ -2389,8 +2733,12 @@ if (typeof originalWarpToSection === 'function') {
       }, { passive: true });
     }
 
+    let drawnPointerX = -1, drawnPointerY = -1;
     function renderCursorTrail(timeSec) {
       if (!enableCursorTrail) return;
+      // Nothing moving and nothing fading: the canvas already shows the right pixels, so skip the work.
+      if (!trailPoints.length && !cursorRipples.length && pointerX === drawnPointerX && pointerY === drawnPointerY && stringVibration < 0.05) return;
+      drawnPointerX = pointerX; drawnPointerY = pointerY;
       cursorCtx.clearRect(0, 0, cw, ch);
 
       stringVibration *= 0.9;
@@ -2562,8 +2910,10 @@ if (typeof originalWarpToSection === 'function') {
     // 5. THREE.JS INFINITY CASTLE SCENE
     // ==========================================
     const canvas = document.getElementById('castle-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !prefersReducedMotion, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, prefersReducedMotion ? 1.25 : isCoarsePointer ? 1.5 : 2));
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !prefersReducedMotion && window.devicePixelRatio < 2, powerPreference: 'high-performance' });
+    let pixelRatioCap = prefersReducedMotion ? 1.25 : 1.5;   // adaptive quality lowers this if frames run slow
+    const applyPixelRatio = () => renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelRatioCap));
+    applyPixelRatio();
     renderer.setSize(window.innerWidth, window.innerHeight);
 
     const scene = new THREE.Scene();
@@ -2846,7 +3196,7 @@ if (typeof originalWarpToSection === 'function') {
     const themeAudio = document.getElementById('castleAudio');
     const lanternBase = lantern.color.clone();
     // Accent timestamps and 40 ms bass samples measured from the embedded theme.
-    const themeAccents = [2.6, 4.46, 6.34, 8.22, 10.1, 12.9, 14.78, 16.62, 18.5, 20.84, 24.36, 27.86, 29.74, 32.12, 34.0, 35.86, 38.2, 41.02, 42.9];
+    const themeAccents = [2.6, 8.22, 14.78, 20.84, 29.74, 35.86, 42.9];
     const bassEnvelope = Uint8Array.from(atob('AGnAjnNQsP9unLLAZ5KPd8NnnsuYnqKZ9f/NdJpVhoZn3KWG/9f/gZHBXLyQp7Pw3NaFum/r/////pH///zXmn/5/5mPm5mVcoNdk1rT/6aVj6SJblmCXIHJ/355jmR2n1Wrj5Pob4W4q5SGX01bQuSslWtjbnZ1d5eSTHzVv8ZkmUZphcnGaGGfYYdptNiLz4R82LdUYpmYgd5xfIJr/+nWlG57dKKQeY2d/7nNvnhvZ0h6jJzW3q2KtIl+faJgjITkxpS+t6uhZWeWhUCJl8hgq3eesYGcZnvEyZRiuWtsd3TP/89Yi4pdcfCUyF2laKrZpavBRGx2ZGKHRdD/s2otoX5qklVWjrXsbWyjbGlZWV1Jxa2Len1wbW55SXxnqrttm36FuXCCYoFeks2DmTuMjH5cbixvwI6JbNl/e2ufaKHqroVaOGm1/3SKg1zJcby2rWKiP0FvanTm3Jyfa5SCbl0uLbV154Rukl1raaBFYLRmnLOZaGWgemg1e6pQdcKRa7ZAL32Djrpto9xW5Ld/eF0vhH53eUZRQExLeqG6lnp1fH+akF5MX7T/ZN+Cyo1yUF5mzJ2/qqGNdppnt2eciv/BlZ3/gp1jU22STYv/uqpuTZmLZH99e9jdb2avamBFWYZbfal1o4ppWndwdGlM35y5sZFbU1BzxpBRg1ReeFpw/4hcYmi6/rh9gqKLq1tuXktXrpxhcnB1tnVqUGTftXN4llVvaWhbeoCzy3TdP5aOfDqBeYjNsohyu2VFb3WQhqmHcHNxmYeJZq5qUtfFS2Z6b0V0YcGmiWtvf5nJuGRrWU5mlfiKgnl+m1piQZNNo8J3ZkCXX4+Dc19xXuRFZH5QcFhObFNpgbRvYWVxWGo9emXxqHWapm9gTW2NWlRKpo9+PHdddFJjZob/nlNUcZaMf3SLZ46LuFVKjnlQkk9oNZqbiGJrTU5dWGZhWrK+d5JDf1eceYR3iETrff+Tq8bO/7i0/66Qxp5H/7qtxI+3/9Lgz//Kxqfv5P+70v+R//7H5I/DoM+G83+o/7fE7P+0sLDPd5py7FlWf2PMdI3l/03fp56AnJ7/XlGt0GRmiYz/yLeJiFVfl2jUkoj///u1rcVdqGzCxN3+p7uJof///6L/i7r4zP+5YJz/rsBXdF6GuNl7jfj/an7GfEmFcGJS0qisochyYktebJSls5d2db59jXlegIZrx7yQt6GsfoBpmHR54P9tgIthYWy7pNybfJtpllXGl4meolayarWor4xtmnWEaJq9/7zETq2ch5+GjMmpp62nv32NgnfDnNrNzpfKZpaob31ncviQqLOBoGKKe3KiW15hv5qDbJrNco9Tr2z/ZGLLWYNrrbTku2K+gF9cwOCXhmdr3pGArL5HeGY6coeJyvNkgk51dHJ4XDuwf+KAcpFuclNNOl6UzHOKQFdKekx3kHqlXnWfpHd8VGRFbsirc3qhb26CpmtpNXyvbKtUkHWDV6JjZ72cuG1KqA=='), c => c.charCodeAt(0));
     let previousThemeTime = -1;
     let lightLevel = 0;
@@ -2991,9 +3341,10 @@ if (typeof originalWarpToSection === 'function') {
         for (let y = -renderRadius; y <= renderRadius; y++) {
           for (let z = -renderRadius; z <= renderRadius; z++) {
             if (x * x + y * y + z * z > (renderRadius + 0.68) ** 2) continue;
-            const cell = new THREE.Vector3(center.x + x, center.y + y, center.z + z);
-            const id = cellKey(cell);
+            scratchCell.set(center.x + x, center.y + y, center.z + z);
+            const id = cellKey(scratchCell);
             if (bays.has(id)) continue;
+            const cell = scratchCell.clone();
             const variant = bayVariants[wrapped(cell.x * 31 + cell.y * 17 + cell.z * 23 + seed, bayVariants.length)];
             const group = new THREE.Group();
             group.position.copy(worldPoint(cell));
@@ -3185,7 +3536,8 @@ if (typeof originalWarpToSection === 'function') {
     };
 
     function scrollByInput(target, delta) {
-      if (!delta) return;
+      if (!delta || isMapOpen()) return;
+      window.stopAutoScroll();
       warpTarget = null;
       const panel = target?.closest?.('.shoji-panel');
       if (panel && panel.style.pointerEvents !== 'none') {
@@ -3224,7 +3576,7 @@ if (typeof originalWarpToSection === 'function') {
     biwaShiftBtn.addEventListener('click', () => triggerBiwaShift(true));
 
     window.addEventListener('wheel', (event) => {
-      if (!preloaderOpened || event.ctrlKey || event.deltaY === 0) return;
+      if (!preloaderOpened || event.ctrlKey || event.deltaY === 0 || isMapOpen()) return;
       if (event.cancelable) event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
       const delta = THREE.MathUtils.clamp(event.deltaY * unit, -320, 320);
@@ -3248,7 +3600,7 @@ if (typeof originalWarpToSection === 'function') {
     }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
-      if (!preloaderOpened || e.touches.length !== 1) return;
+      if (!preloaderOpened || e.touches.length !== 1 || isMapOpen()) return;
       const { clientX, clientY } = e.touches[0];
       const deltaX = clientX - touchStartX;
       const deltaY = clientY - touchStartY;
@@ -3272,7 +3624,7 @@ if (typeof originalWarpToSection === 'function') {
     window.addEventListener('touchcancel', () => { touchTarget = null; }, { passive: true });
 
     window.addEventListener('keydown', (e) => {
-      if (!preloaderOpened) return;
+      if (!preloaderOpened || isMapOpen()) return;
       if (e.key === 'Escape') releaseReading();
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
@@ -3289,6 +3641,7 @@ if (typeof originalWarpToSection === 'function') {
     });
 
     window.warpToSection = function (index) {
+      window.stopAutoScroll();
       releaseReading();
       const desired = index * CARD_SPACING;
       const nearestLoop = Math.round((currentScroll - desired) / LOOP_HEIGHT);
@@ -3319,7 +3672,7 @@ if (typeof originalWarpToSection === 'function') {
 
     window.addEventListener('resize', () => {
       isMobile = window.innerWidth < 768;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, prefersReducedMotion ? 1.25 : isCoarsePointer ? 1.5 : 2));
+      applyPixelRatio();
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.fov = window.innerWidth < 768 ? 75 : 73;
       camera.updateProjectionMatrix();
@@ -3335,22 +3688,43 @@ if (typeof originalWarpToSection === 'function') {
     const viewDirection = new THREE.Vector3();
     const gateSightline = new THREE.Vector3();
     const cameraCell = new THREE.Vector3();
+    const scratchCell = new THREE.Vector3();
     let travelDirection = 1;
     let viewYaw;
     let viewPitch = 0;
     let wasMoving = false;
+    let lastBiwaPulseElapsed = -Infinity;
+
+    const scrollRailFill = document.getElementById('scroll-rail-fill');
+    const panelCache = panels.map(() => ({ o: '', t: '', pe: '', v: '' }));
+    let lastRailHeight = '';
+
+    // ---- Adaptive quality: if frames stay slow, step the render cost down (one-way, per session) ----
+    let perfLevel = 0, slowFrames = 0, frameEma = 16;
+    function stepQualityDown() {
+      perfLevel++;
+      if (perfLevel === 1) document.documentElement.classList.add('perf-lite');        // drop CSS blur/shadows
+      if (perfLevel === 2) { pixelRatioCap = Math.min(pixelRatioCap, 1.0); applyPixelRatio(); renderer.setSize(window.innerWidth, window.innerHeight); }
+      if (perfLevel === 3) { pixelRatioCap = 0.75; applyPixelRatio(); renderer.setSize(window.innerWidth, window.innerHeight); }
+    }
+    function watchFrameTime(frameMs, entering) {
+      if (entering || document.hidden) { slowFrames = 0; return; }
+      frameEma += (frameMs - frameEma) * 0.08;
+      slowFrames = frameEma > 26 ? slowFrames + 1 : Math.max(0, slowFrames - 2);
+      if (slowFrames > 90 && perfLevel < 3) { slowFrames = 0; frameEma = 16; stepQualityDown(); }
+    }
+    let lastFrameTs = performance.now();
 
     function animate() {
       requestAnimationFrame(animate);
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
-      if (autoScrollEnabled) {
-  scrollInput += getEffectiveAutoScrollSpeed() * dt * SECTION_STEP;
-}
+      if (autoScrollEnabled && preloaderOpened && !isMapOpen()) {
+        scrollInput += getEffectiveAutoScrollSpeed() * dt * SECTION_STEP;
+      }
 
       renderCursorTrail(elapsed);
-      const scrollRailFill = document.getElementById('scroll-rail-fill');
 
       const previousScroll = currentScroll;
       if (scrollInput) {
@@ -3403,13 +3777,18 @@ if (typeof originalWarpToSection === 'function') {
 
       if (Math.floor(previousScroll / SECTION_STEP + 0.5) !== Math.floor(progress + 0.5)) {
         autoRollTarget = prefersReducedMotion ? 0 : leg.roll * travelDirection * 0.44;
-        pulseBiwa();
+        if (elapsed - lastBiwaPulseElapsed > 2.2) {
+          lastBiwaPulseElapsed = elapsed;
+          pulseBiwa();
+        }
       }
       followTheme(dt);
       updateGalleries(dt);
       const rollEase = smooth(reshapePosition, 0, 1);
       currentCameraRoll = mix(rollFrom, targetCameraRoll, rollEase);
-      autoRoll = mix(autoRollFrom, autoRollTarget, rollEase);
+      // Damp toward the target every frame so a new roll target (or a throttled
+      // pulse that never re-anchors autoRollFrom) can never snap the camera.
+      autoRoll += (autoRollTarget - autoRoll) * (1 - Math.exp(-dt * (prefersReducedMotion ? 20 : 1.6)));
       const totalRoll = currentCameraRoll + autoRoll;
       const rollLabel = `GRAVITY: ${wrapped(Math.round(THREE.MathUtils.radToDeg(totalRoll)), 360)}°`;
       if (gravityMeter.textContent !== rollLabel) gravityMeter.textContent = rollLabel;
@@ -3428,10 +3807,16 @@ if (typeof originalWarpToSection === 'function') {
       viewYaw += (wrapped(wantedYaw - viewYaw + Math.PI, 2 * Math.PI) - Math.PI) * steering;
       viewPitch = mix(viewPitch, wantedPitch, steering);
       const bank = prefersReducedMotion ? 0 : Math.sin(wantedYaw - viewYaw) * 0.18;
+      // Cinematic entrance: start wide and tilted, ease into the normal view
+      const entT = prefersReducedMotion ? 1 : (!preloaderOpened || entranceStartElapsed === null) ? 0 : Math.min(1, (elapsed - entranceStartElapsed) / 3.8);
+      const entEase = 1 - Math.pow(1 - entT, 3);
+      const wantFov = (window.innerWidth < 768 ? 75 : 73) + (1 - entEase) * 34;
+      if (Math.abs(camera.fov - wantFov) > 0.02) { camera.fov = wantFov; camera.updateProjectionMatrix(); }
+      const entRoll = (1 - entEase) * 0.22;
       camera.rotation.set(
         THREE.MathUtils.clamp(viewPitch + lookPitch, -1.565, 1.565),
         viewYaw + lookYaw,
-        totalRoll + bank,
+        totalRoll + bank + entRoll,
         'YXZ'
       );
 
@@ -3454,8 +3839,8 @@ if (typeof originalWarpToSection === 'function') {
 
       const phase = ((currentScroll % LOOP_HEIGHT) + LOOP_HEIGHT) % LOOP_HEIGHT;
       if (scrollRailFill) {
-        const loopRatio = phase / LOOP_HEIGHT;
-        scrollRailFill.style.height = `${(loopRatio * 100).toFixed(2)}%`;
+        const railHeight = `${((phase / LOOP_HEIGHT) * 100).toFixed(1)}%`;
+        if (railHeight !== lastRailHeight) { lastRailHeight = railHeight; scrollRailFill.style.height = railHeight; }
       }
       let closestIdx = 0;
       let minAbsDiff = Infinity;
@@ -3479,11 +3864,21 @@ if (typeof originalWarpToSection === 'function') {
         const opacity = reading ? Number(reading.index === i) : 1 - fade;
         const offset = prefersReducedMotion || reading ? 0 : -Math.sign(diff) * fade * 14;
         const interactive = !cardsHidden && opacity > 0.4;
-        panel.style.opacity = cardsHidden ? '0' : opacity.toFixed(3);
-        panel.style.transform = `translate3d(-50%, calc(-50% + ${offset.toFixed(1)}px), 0)`;
-        panel.style.pointerEvents = interactive ? 'auto' : 'none';
-        panel.inert = !interactive;
+        const c = panelCache[i];
+        const o = cardsHidden ? '0' : opacity.toFixed(3);
+        if (c.o !== o) {
+          c.o = o; panel.style.opacity = o;
+          // Fully transparent panels are not painted at all (their backdrop blur is the costly part)
+          const v = Number(o) > 0.005 ? 'visible' : 'hidden';
+          if (c.v !== v) { c.v = v; panel.style.visibility = v; }
+        }
+        const t = `translate3d(-50%, calc(-50% + ${offset.toFixed(1)}px), 0)`;
+        if (c.t !== t) { c.t = t; panel.style.transform = t; }
+        const pe = interactive ? 'auto' : 'none';
+        if (c.pe !== pe) { c.pe = pe; panel.style.pointerEvents = pe; panel.inert = !interactive; }
       }
+
+      for (let i = 0; i < NUM_SECTIONS; i++) panels[i].classList.toggle('is-active', i === closestIdx && !cardsHidden && preloaderOpened);
 
       if (closestIdx !== activeSectionIndex) {
         activeSectionIndex = closestIdx;
@@ -3493,6 +3888,10 @@ if (typeof originalWarpToSection === 'function') {
       }
 
       renderer.render(scene, camera);
+
+      const now = performance.now();
+      watchFrameTime(now - lastFrameTs, entT < 1 || document.body.classList.contains('cine'));
+      lastFrameTs = now;
     }
 
     animate();
@@ -3685,5 +4084,153 @@ if (typeof originalWarpToSection === 'function') {
       });
     })();
   </script>
- </body>
+
+<script>
+(() => {
+  const backdrop = document.getElementById('castle-map-backdrop');
+  const dialog = document.getElementById('castle-map-dialog');
+  const openButton = document.getElementById('control-room-open');
+  const closeButton = document.getElementById('control-room-close');
+  const preloader = document.getElementById('shoji-preloader');
+  if (!backdrop || !openButton || !dialog) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const entered = () => !preloader || preloader.classList.contains('opened');
+
+  const closeMap = (restoreFocus = true) => {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.inert = true;
+    openButton.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) openButton.focus();
+  };
+  const openMap = () => {
+    if (!entered()) return;
+    backdrop.inert = false;
+    backdrop.classList.add('open');
+    backdrop.setAttribute('aria-hidden', 'false');
+    openButton.setAttribute('aria-expanded', 'true');
+    closeButton.focus();
+  };
+  openButton.setAttribute('aria-expanded', 'false');
+  openButton.addEventListener('click', openMap);
+  closeButton.addEventListener('click', () => closeMap());
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeMap(); });
+
+  // Keep Tab focus inside the dialog while it is open
+  dialog.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const items = [...dialog.querySelectorAll('button:not([disabled])')];
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
+  const travel = index => {
+    if (backdrop.classList.contains('open')) closeMap(false);
+    if (typeof window.triggerBiwaShift === 'function') window.triggerBiwaShift(false);
+    if (typeof window.warpToSection === 'function') window.warpToSection(index);
+  };
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) { closeMap(); return; }
+    if (!entered() || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target?.closest?.('input, textarea, select')) return;
+    if (/^[1-6]$/.test(e.key)) { e.preventDefault(); travel(Number(e.key) - 1); }
+    else if (e.key === 'm' || e.key === 'M') { e.preventDefault(); backdrop.classList.contains('open') ? closeMap() : openMap(); }
+  });
+
+  backdrop.querySelectorAll('[data-destination]').forEach(button => button.addEventListener('click', () => travel(Number(button.dataset.destination))));
+  backdrop.querySelectorAll('[data-project]').forEach(button => button.addEventListener('click', () => {
+    const projectIndex = Number(button.dataset.project);
+    travel(3);
+    // Wait until the Projects card has actually arrived (instead of a fixed guess), then open the case study.
+    const panel = document.getElementById('panel-3');
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries++;
+      const arrived = panel && !panel.inert && parseFloat(panel.style.opacity || '0') > 0.9;
+      if (!arrived && tries < 80) return;
+      window.clearInterval(timer);
+      const target = document.querySelectorAll('#panel-3 .project-details')[projectIndex];
+      if (target) { target.open = true; target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); }
+    }, 100);
+  }));
+
+  // Chamber identity: floor glow + side indicator
+  const nav = document.querySelector('.chamber-nav');
+  const floorNames = ['entrance', 'entrance', 'skills', 'projects', 'achievements', 'contact'];
+  const chamberNames = ['Hero', 'Who Am I', 'Skills', 'Projects', 'Achievements', 'Contact'];
+  const ciNum = document.getElementById('ci-num');
+  const ciName = document.getElementById('ci-name');
+  const indicator = document.getElementById('chamber-indicator');
+  let lastIndex = -1;
+  const updateFloor = () => {
+    const active = nav?.querySelector('.nav-item.active');
+    const index = Number(active?.dataset.index || 0);
+    document.body.dataset.floor = floorNames[index] || 'entrance';
+    if (index === lastIndex) return;
+    lastIndex = index;
+    if (ciNum) ciNum.textContent = String(index + 1).padStart(2, '0');
+    if (ciName) ciName.textContent = chamberNames[index] || '';
+    if (indicator && !reduce) { indicator.classList.remove('flash'); void indicator.offsetWidth; indicator.classList.add('flash'); }
+  };
+  if (nav) {
+    nav.querySelectorAll('.nav-item').forEach(btn => {
+      const label = btn.querySelector('.nav-text')?.textContent.trim();
+      if (label) { btn.title = label + ' (' + (Number(btn.dataset.index) + 1) + ')'; }
+    });
+    new MutationObserver(updateFloor).observe(nav, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    updateFloor();
+  }
+
+  // Copy-email helper
+  const copyBtn = document.getElementById('copy-email');
+  const copyStatus = document.getElementById('copy-status');
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.email;
+    let ok = false;
+    try { await navigator.clipboard.writeText(email); ok = true; }
+    catch {
+      const t = document.createElement('textarea');
+      t.value = email; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      t.remove();
+    }
+    if (copyStatus) copyStatus.textContent = ok ? 'Copied ✓' : 'Copy failed — ' + email;
+    window.setTimeout(() => { if (copyStatus) copyStatus.textContent = ''; }, 2400);
+  });
+})();
+</script>
+
+ 
+<script>
+(() => {
+  const transition = document.getElementById('shoji-transition');
+  if (!transition || typeof window.warpToSection !== 'function' || document.documentElement.classList.contains('no-webgl')) return;
+  const baseWarp = window.warpToSection;
+  let transitioning = false;
+  window.warpToSection = function (index) {
+    if (transitioning) return;
+    if (typeof window.stopAutoScroll === 'function') window.stopAutoScroll();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return baseWarp.call(this, index);
+    transitioning = true;
+    transition.classList.remove('active');
+    void transition.offsetWidth;
+    transition.classList.add('active');
+    window.setTimeout(() => {
+      try { baseWarp.call(window, index); }
+      finally {
+        window.setTimeout(() => {
+          transition.classList.remove('active');
+          window.setTimeout(() => { transitioning = false; }, 120);
+        }, 180);
+      }
+    }, 760);
+  };
+})();
+</script>
+
+</body>
 </html>
