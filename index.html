@@ -16,7 +16,7 @@
     "@type": "Person",
     "name": "Ashu Newatia",
     "url": "https://ashunewatia.is-a.dev/",
-    "email": "govind06092007@gmail.com",
+    "email": "cse250001011@iiti.ac.in",
     "affiliation": { "@type": "CollegeOrUniversity", "name": "Indian Institute of Technology Indore" },
     "sameAs": ["https://github.com/AshuNewatia"]
   }
@@ -35,7 +35,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -1973,23 +1973,152 @@ html.perf-lite .ema-plaque,html.perf-lite .lantern-card,html.perf-lite .gate-lin
 html.perf-lite .shoji-panel.is-active *{animation:none!important}
 html.perf-lite #castle-floor-glow,html.perf-lite .vignette{display:none}
 html.perf-lite .castle-toggle-btn::after{display:none}
+
+/* ===== UX PASS: styles for quick find / filters / toast / help (were missing) + clarity fixes ===== */
+[hidden]{display:none!important}
+.shoji-panel,.shoji-panel *{user-select:text}
+.shoji-panel button,.shoji-panel .btn-primary,.shoji-panel .btn-ghost{user-select:none}
+kbd{font:.6rem 'Share Tech Mono',monospace;padding:.1rem .35rem;border:1px solid rgba(255,190,112,.3);border-radius:3px;color:var(--amber-bright)}
+.quick-find-trigger{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border:1px solid rgba(255,170,68,.34);border-radius:4px;background:rgba(16,8,6,.9);color:var(--parchment);font:600 .66rem 'Share Tech Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:border-color .2s,color .2s}
+.quick-find-trigger:hover{border-color:var(--amber);color:var(--amber-bright)}
+.quick-find-backdrop,.help-backdrop{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(3,2,2,.78);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.quick-find-backdrop.open,.help-backdrop.open{opacity:1;visibility:visible}
+.quick-find-dialog,.help-dialog{width:min(620px,100%);max-height:88dvh;overflow:auto;padding:1.4rem;border:1px solid rgba(255,190,112,.42);border-radius:6px;background:linear-gradient(145deg,#1b100d,#080605 75%);box-shadow:0 25px 100px #000c;user-select:text}
+.quick-find-head,.help-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.quick-find-kicker{font:.62rem 'Share Tech Mono',monospace;letter-spacing:.18em;color:#d78e48}
+.quick-find-head h2,.help-head h2{margin-top:.35rem;font-size:1.25rem;color:#ffe6c5}
+.quick-find-close{width:38px;height:38px;flex-shrink:0;border:1px solid #70472f;border-radius:4px;background:#170d09;color:#ffe0b3;font-size:1.2rem;cursor:pointer}
+.quick-find-close:hover{border-color:var(--amber-bright)}
+.quick-find-input-wrap{display:flex;align-items:center;gap:.6rem;margin-top:1rem;padding:.6rem .8rem;border:1px solid rgba(255,190,112,.4);border-radius:5px;background:rgba(8,4,4,.7)}
+.quick-find-input-wrap input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--parchment);font:inherit;font-size:.92rem;user-select:text;-webkit-user-select:text}
+.quick-find-results{display:grid;gap:.5rem;margin-top:1rem}
+.quick-result{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.8rem;padding:.75rem .9rem;text-align:left;border:1px solid rgba(255,190,112,.22);border-radius:5px;background:rgba(40,20,12,.6);color:var(--parchment);cursor:pointer;font-family:inherit}
+.quick-result:hover,.quick-result:focus-visible{border-color:var(--amber-bright);background:rgba(62,29,14,.8)}
+.quick-result b{display:block;font:600 .9rem 'Cinzel',serif}.quick-result small{color:rgba(246,236,215,.6);font-size:.74rem}
+.quick-result-icon{color:var(--amber);font-size:1.1rem;width:1.4rem;text-align:center}
+.quick-find-foot,.quick-find-empty{margin-top:.9rem;color:rgba(246,236,215,.55);font:.64rem 'Share Tech Mono',monospace;letter-spacing:.06em;line-height:1.6}
+.help-list{display:grid;gap:.55rem;margin:1rem 0 0;padding:0;list-style:none}
+.help-list li{display:flex;gap:.8rem;align-items:baseline;padding:.6rem .8rem;border-left:2px solid rgba(255,170,68,.5);background:rgba(255,170,68,.045);font-size:.82rem;line-height:1.55;color:var(--parchment-muted)}
+.help-list b{flex:0 0 9.5rem;color:var(--amber-bright);font:600 .72rem 'Share Tech Mono',monospace;letter-spacing:.05em}
+@media(max-width:560px){.help-list li{flex-direction:column;gap:.2rem}.help-list b{flex:none}}
+.project-filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:0 0 .9rem}
+.filter-caption{font:.62rem 'Share Tech Mono',monospace;letter-spacing:.15em;color:rgba(255,190,112,.65);margin-right:.3rem}
+.project-filter{min-height:36px;padding:.4rem .8rem;border:1px solid rgba(255,190,112,.3);border-radius:999px;background:rgba(255,170,68,.05);color:var(--parchment-muted);font:.68rem 'Share Tech Mono',monospace;cursor:pointer}
+.project-filter:hover{border-color:var(--amber-bright)}
+.project-filter.active{background:var(--amber);color:#160904;border-color:var(--amber-bright);font-weight:700}
+.project-filter span{opacity:.7;margin-left:.25rem}
+.is-filtered-out{display:none!important}
+.site-toast{position:fixed;left:50%;bottom:calc(var(--safe-bottom) + 84px);transform:translate(-50%,12px);z-index:80;max-width:min(92vw,460px);padding:.7rem 1rem;border:1px solid rgba(255,190,112,.45);border-radius:6px;background:rgba(14,7,5,.96);color:var(--parchment);font:.72rem 'Share Tech Mono',monospace;letter-spacing:.05em;line-height:1.5;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.site-toast.show{opacity:1;transform:translate(-50%,0)}
+.back-to-top{position:fixed;z-index:34;right:max(1.25rem,var(--safe-right));bottom:calc(var(--safe-bottom) + 5.2rem);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,170,68,.5);background:rgba(16,8,6,.92);color:var(--amber-bright);font-size:1.1rem;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.back-to-top.visible{opacity:1;visibility:visible}
+.panel-next{display:flex;justify-content:space-between;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem;padding-top:1rem;border-top:1px dashed rgba(255,170,68,.25)}
+.preloader-actions{display:grid;gap:.55rem;width:100%}
+.preloader-actions .btn-primary,.preloader-actions .btn-ghost{justify-content:center;width:100%}
+.preloader-link{background:none;border:0;color:rgba(246,236,215,.65);font:.66rem 'Share Tech Mono',monospace;letter-spacing:.08em;text-decoration:underline;cursor:pointer;padding:.4rem}
+.preloader-link:hover{color:var(--amber-bright)}
+html.no-webgl #shoji-preloader,html.no-webgl #shoji-transition{display:none!important}
+html.no-webgl .shoji-panel{scroll-margin-top:84px;touch-action:auto}
+html.no-webgl .panel-next{margin-top:1.2rem}
+@media(max-width:1600px){.hud-meter{display:none}}
+@media(max-width:1400px){.hud-label,.quick-find-trigger kbd{display:none}.hud-btn{min-width:40px;justify-content:center}}
+@media(max-width:760px){.quick-find-trigger span:nth-child(2),.quick-find-trigger kbd{display:none}.quick-find-trigger{min-width:44px;min-height:44px;justify-content:center}}
+.welcome-actions{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.2rem}.welcome-actions label{color:rgba(246,236,215,.7);font:.68rem 'Share Tech Mono',monospace;letter-spacing:.05em;cursor:pointer}.welcome-actions input{accent-color:#ffaa44;margin-right:.4rem}
+
+/* ===== COOLER UI ===== */
+.shoji-panel.is-active .hero-title{background:linear-gradient(100deg,#fff7e6 0%,#f5d399 34%,#fff 50%,#f5d399 66%,#fff7e6 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;animation:chamber-rise .6s cubic-bezier(.22,1,.36,1) backwards,shimmer 7s linear infinite}
+@keyframes shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes cornerPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(255,170,68,.4))}50%{filter:drop-shadow(0 0 14px rgba(255,190,90,.95))}}
+.shoji-panel::before,.shoji-panel::after{animation:cornerPulse 3.6s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{box-shadow:0 0 18px var(--crimson-glow),inset 0 0 14px rgba(194,29,36,.45)}50%{box-shadow:0 0 42px rgba(255,120,60,.75),inset 0 0 22px rgba(255,170,68,.5)}}
+.preloader-seal{animation:sealPulse 2.4s ease-in-out infinite}
+.btn-primary{position:relative;overflow:hidden}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,235,190,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn-primary:hover::after{transform:translateX(120%)}
+.card-spot{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,200,110,.2),transparent 65%)}
+.lantern-card:hover .card-spot,.ema-plaque:hover .card-spot,.gate-link:hover .card-spot{opacity:1}
+.lantern-card:hover{transform:perspective(800px) translateY(-4px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.level-tag{text-shadow:0 0 14px rgba(255,170,68,.5)}
+.hud-pill:hover{box-shadow:0 0 18px var(--amber-glow)}
+#embers{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#embers i{position:absolute;bottom:-14px;width:4px;height:4px;border-radius:50%;background:#ffc46b;box-shadow:0 0 10px 2px rgba(255,150,50,.8);opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{transform:translate(0,0) scale(1);opacity:0}12%{opacity:.9}100%{transform:translate(var(--dx,30px),-105vh) scale(.3);opacity:0}}
+html.no-webgl #embers,html.perf-lite #embers{display:none}
+@media(prefers-reduced-motion:reduce){#embers{display:none}.shoji-panel::before,.shoji-panel::after,.preloader-seal{animation:none}}
+
+/* ===== PROJECT DOORS ===== */
+.projects-grid{display:none!important}
+.door-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem;margin-top:.6rem}
+.door-tile{position:relative;height:180px;padding:0;overflow:hidden;cursor:pointer;color:var(--parchment);font-family:inherit;text-align:center;border:1px solid rgba(255,176,78,.5);border-radius:6px;background:radial-gradient(circle at 50% 65%,#ffd890,#c4631f 55%,#3a1608);box-shadow:0 12px 30px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s,border-color .25s}
+.door-tile:hover,.door-tile:focus-visible{transform:translateY(-4px);border-color:var(--amber-bright);box-shadow:0 16px 36px rgba(0,0,0,.65),0 0 30px rgba(255,168,62,.35)}
+.door-leaf{position:absolute;top:0;bottom:0;width:50%;transition:transform .55s cubic-bezier(.7,0,.2,1);background:repeating-linear-gradient(90deg,#160a05 0 5px,transparent 5px 46px),repeating-linear-gradient(0deg,#160a05 0 5px,transparent 5px 58px),radial-gradient(circle at 50% 50%,rgba(255,205,125,.42),rgba(110,45,12,.78))}
+.door-leaf.l{left:0;border-right:2px solid #d48d3b}.door-leaf.r{right:0;border-left:2px solid #d48d3b}
+.door-tile:hover .door-leaf.l{transform:translateX(-7%)}.door-tile:hover .door-leaf.r{transform:translateX(7%)}
+.door-label{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:0 .8rem;pointer-events:none;transition:opacity .3s}
+.door-plaque{display:grid;gap:.3rem;padding:.7rem .85rem;background:rgba(12,6,4,.92);border:1px solid rgba(255,170,68,.55);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.6)}
+.door-plaque b{font:700 .92rem/1.35 'Cinzel',serif}
+.door-plaque em{font:normal .62rem 'Share Tech Mono',monospace;letter-spacing:.14em;color:var(--amber)}
+.door-tile.open .door-leaf.l{transform:translateX(-103%)}.door-tile.open .door-leaf.r{transform:translateX(103%)}.door-tile.open .door-label{opacity:0}
+.project-dialog{width:min(780px,100%)}
+.project-dialog h2.pd-title{margin:.3rem 0 .7rem;font-size:1.45rem;color:#ffe6c5}
+.project-dialog .project-desc{font-size:.92rem;line-height:1.75}
+.project-dialog .architecture-strip{margin:1rem 0}
+.project-dialog .project-detail-body{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));padding:0;margin:0 0 1rem}
+.project-dialog .stack-label{display:block;margin-bottom:.5rem}
+.project-dialog .project-links{margin-top:1rem}
+.help-backdrop.open .project-dialog{animation:chamber-rise .5s cubic-bezier(.22,1,.36,1)}
+
+/* ===== ENTRANCE INTRO FX ===== */
+#intro-fx{position:fixed;inset:0;z-index:94;pointer-events:none;visibility:hidden;overflow:hidden}
+body.cine #intro-fx{visibility:visible}
+.ix-ring{position:absolute;left:50%;top:50%;width:30vmin;height:30vmin;margin:-15vmin 0 0 -15vmin;border-radius:50%;border:2px solid rgba(255,190,100,.8);box-shadow:0 0 40px rgba(255,150,50,.6),inset 0 0 40px rgba(255,150,50,.35);opacity:0;transform:scale(.1)}
+body.cine .ix-ring{animation:ixRing 2.2s cubic-bezier(.16,1,.3,1) .1s both}
+body.cine .ix-ring.r2{animation-delay:.35s;border-color:rgba(194,29,36,.85)}body.cine .ix-ring.r3{animation-delay:.6s}
+@keyframes ixRing{0%{opacity:0;transform:scale(.1)}12%{opacity:1}100%{opacity:0;transform:scale(5.5)}}
+.ix-kanji{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 clamp(7rem,28vw,22rem)/1 'Noto Serif JP','Yu Mincho','Hiragino Mincho ProN',serif;letter-spacing:.08em;color:rgba(255,170,68,.13);text-shadow:0 0 60px rgba(255,120,40,.35);white-space:nowrap;opacity:0}
+body.cine .ix-kanji{animation:ixKanji 3.8s ease-out .2s both}
+@keyframes ixKanji{0%{opacity:0;filter:blur(18px);transform:translate(-50%,-50%) scale(1.25)}25%{opacity:1;filter:blur(0)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(.96)}}
+.ix-string{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;display:flex;justify-content:center}
+.ix-string i{display:block;width:100%;height:100%;background:linear-gradient(90deg,transparent,#fff3d0 20%,#ffd584 50%,#fff3d0 80%,transparent);box-shadow:0 0 18px 3px rgba(255,170,68,.9);transform:scaleX(0);opacity:0}
+body.cine .ix-string i{animation:ixString 1.8s ease-out .15s both}
+@keyframes ixString{0%{transform:scaleX(0);opacity:1}15%{transform:scaleX(1) scaleY(1);opacity:1}30%{transform:scaleX(1) scaleY(5)}45%{transform:scaleX(1) scaleY(-3)}60%{transform:scaleX(1) scaleY(2)}75%{transform:scaleX(1) scaleY(1);opacity:.7}100%{transform:scaleX(1);opacity:0}}
+.ix-log{position:fixed;z-index:97;left:0;right:0;bottom:calc(7.5dvh - 1.1rem);display:grid;justify-items:center;gap:.25rem;font:.7rem 'Share Tech Mono',monospace;letter-spacing:.22em;color:var(--amber-bright);text-shadow:0 0 12px rgba(255,150,50,.7);height:2.2rem;align-content:center}
+.ix-log span{grid-area:1/1;opacity:0}
+body.cine .ix-log span{animation:ixLine .95s ease both}
+body.cine .ix-log span:nth-child(1){animation-delay:.5s}body.cine .ix-log span:nth-child(2){animation-delay:1.45s}body.cine .ix-log span:nth-child(3){animation-delay:2.4s;animation-duration:1.4s}
+@keyframes ixLine{0%{opacity:0;transform:translateY(8px)}20%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.ix-log em{position:fixed;right:1.2rem;bottom:calc(7.5dvh - .45rem);font-style:normal;font-size:.58rem;letter-spacing:.18em;color:rgba(246,236,215,.5)}
+.ix-bar{position:fixed;left:50%;bottom:calc(7.5dvh - 1.9rem);width:min(260px,60vw);height:2px;margin-left:min(-130px,-30vw);background:rgba(255,170,68,.18);overflow:hidden}
+.ix-bar::after{content:'';display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--crimson),var(--amber-bright));transform:scaleX(0);transform-origin:left}
+body.cine .ix-bar::after{animation:ixBar 3.4s cubic-bezier(.4,0,.2,1) .3s both}
+@keyframes ixBar{to{transform:scaleX(1)}}
+html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
+@media(prefers-reduced-motion:reduce){#intro-fx{display:none}}
+.preloader-seal{width:76px;height:76px;overflow:hidden;border-radius:50%}
+.preloader-seal img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;display:block}
+.preloader-seal::after{z-index:1;border-radius:50%}
 </style>
 </head>
 <body>
   <div id="shoji-transition" aria-hidden="true"><div class="transition-leaf"></div><div class="transition-leaf"></div><div class="transition-caption">THE CASTLE IS REARRANGING</div></div>
 
   <!-- Full-Screen Sliding Shoji Gate Preloader -->
-  <div id="shoji-preloader" role="button" tabindex="0" aria-label="Open the castle gates and enable sound" title="Click or press Enter to open the gates &amp; enable Biwa sound">
+  <div id="shoji-preloader" role="dialog" aria-label="Enter the castle">
     <div class="gate-leaf left"></div>
     <div class="gate-leaf right"></div>
     <div class="gate-seam-glow"></div>
     <div class="preloader-center">
-      <div class="preloader-seal">AN</div>
+      <div class="preloader-seal"><img src="image.jpeg" alt="Ashu Newatia" onerror="this.replaceWith(document.createTextNode('AN'))" /></div>
       <div class="preloader-title">Mugenjo</div>
       <div class="preloader-bar-wrap">
         <div class="preloader-bar" id="preloader-bar"></div>
       </div>
-      <div class="preloader-hint" id="preloader-hint">SUMMONING CHAMBERS… CLICK OR PRESS ENTER</div>
+      <div class="preloader-hint" id="preloader-hint">LOADING THE CASTLE…</div>
+      <div class="preloader-actions">
+        <button type="button" class="btn-primary" id="enter-sound" data-enter="sound">Enter with sound</button>
+        <button type="button" class="btn-ghost" data-enter="silent">Enter silently</button>
+        <button type="button" class="preloader-link" id="enter-simple" data-simple>Skip 3D · view as plain page</button>
+      </div>
     </div>
   </div>
 
@@ -2004,7 +2133,13 @@ html.perf-lite .castle-toggle-btn::after{display:none}
   <!-- Cinematic entrance overlays -->
   <div class="cine-bar top" aria-hidden="true"></div>
   <div class="cine-bar bottom" aria-hidden="true"></div>
-  <div class="cine-title" aria-hidden="true"><span class="ct-kicker">INFINITY CASTLE</span><span class="ct-name">Ashu Newatia</span><span class="ct-rule"></span><span class="ct-sub">Full-Stack · Systems · Competitive Programming</span></div>
+  <div id="intro-fx" aria-hidden="true">
+  <div class="ix-ring"></div><div class="ix-ring r2"></div><div class="ix-ring r3"></div>
+  <div class="ix-kanji">無限城</div>
+  <div class="ix-string"><i></i></div>
+  <div class="ix-log"><span>▸ OPENING THE GATES</span><span>▸ ASSEMBLING 6 CHAMBERS</span><span>▸ WELCOME, TRAVELER</span><em>ESC TO SKIP</em><b class="ix-bar"></b></div>
+</div>
+<div class="cine-title" aria-hidden="true"><span class="ct-kicker">INFINITY CASTLE</span><span class="ct-name">Ashu Newatia</span><span class="ct-rule"></span><span class="ct-sub">Full-Stack · Systems · Competitive Programming</span></div>
   <!-- Left-Edge Loop Progress Rail -->
   <div class="scroll-rail" aria-hidden="true">
     <div class="scroll-rail-fill" id="scroll-rail-fill"></div>
@@ -2014,12 +2149,13 @@ html.perf-lite .castle-toggle-btn::after{display:none}
   <header class="hud-top">
     <div class="hud-left">
     <button type="button" class="monogram" onclick="warpToSection(0)" title="Return to Entrance">
-      <img src="image.jpeg" alt="Ashu Newatia" class="monogram-icon" />
+      <img src="image.jpeg" alt="Ashu Newatia" class="monogram-icon" onerror="this.style.display='none'" />
       <span class="monogram-text">
         <span class="monogram-title">Ashu Newatia</span>
       </span>
     </button>
-    <button class="control-room-trigger" id="control-room-open" type="button" aria-haspopup="dialog" aria-controls="castle-map-dialog"><span class="room-mark" aria-hidden="true">✧</span> <span class="room-label">Nakime's Control Room</span></button>
+    <button class="control-room-trigger" id="control-room-open" type="button" aria-haspopup="dialog" aria-controls="castle-map-dialog"><span class="room-mark" aria-hidden="true">✧</span> <span class="room-label">Castle Map</span></button>
+    <button class="quick-find-trigger" id="quick-find-open" type="button" aria-haspopup="dialog" aria-controls="quick-find-dialog"><span aria-hidden="true">⌕</span><span>Search</span><kbd>Ctrl K</kbd></button>
     </div>
 
     <div class="hud-controls">
@@ -2030,22 +2166,24 @@ html.perf-lite .castle-toggle-btn::after{display:none}
         <span>SHIFT CASTLE</span>
       </button>
       <div class="hud-group auto-group" role="group" aria-label="Auto scroll">
-        <button class="hud-pill hud-btn" id="auto-scroll-btn" type="button" aria-pressed="false" title="Toggle auto scroll">
+        <button class="hud-pill hud-btn" id="auto-scroll-btn" type="button" aria-pressed="false" title="Auto-travel through the castle">
           <span id="auto-scroll-icon" aria-hidden="true">⏬</span>
-          <span id="auto-scroll-label">AUTO: OFF</span>
+          <span id="auto-scroll-label" class="hud-label">AUTO: OFF</span>
         </button>
         <button class="hud-pill hud-btn" id="auto-speed-btn" type="button" aria-label="Auto scroll speed 1x" title="Cycle auto scroll speed (1x–5x)">
           <span id="auto-speed-label">1x</span>
         </button>
       </div>
-      <button class="hud-pill hud-btn" id="audio-toggle" type="button" aria-label="Toggle Biwa &amp; Ambient Sound">
+      <button class="hud-pill hud-btn" id="audio-toggle" type="button" aria-label="Toggle sound effects" title="Sound effects: Biwa plucks and ambient hum (the music player has its own button)">
         <span id="audio-icon">🔇</span>
-        <span id="audio-label">SOUND: OFF</span>
+        <span id="audio-label" class="hud-label">SFX: OFF</span>
       </button>
-      <button class="hud-pill hud-btn" id="cards-toggle-btn" type="button" aria-pressed="false" title="Hide or show all cards to view the 3D castle background">
+      <button class="hud-pill hud-btn" id="cards-toggle-btn" type="button" aria-pressed="false" title="Hide or show the content cards to admire the castle (C)">
         <span id="cards-toggle-icon">🏯</span>
-        <span id="cards-toggle-label">CARDS: ON</span>
+        <span id="cards-toggle-label" class="hud-label">CARDS: ON</span>
       </button>
+      <button class="hud-pill hud-btn" id="simple-view-btn" type="button" aria-pressed="false" title="Switch to a plain scrolling page (no 3D) — easier on slow devices"><span id="simple-icon" aria-hidden="true">📄</span><span id="simple-label" class="hud-label">SIMPLE VIEW</span></button>
+      <button class="hud-pill hud-btn" id="help-open" type="button" aria-haspopup="dialog" aria-controls="help-dialog" title="How to use this site (?)"><span aria-hidden="true">?</span><span class="hud-label">HELP</span></button>
     </div>
   </header>
 
@@ -2101,16 +2239,69 @@ html.perf-lite .castle-toggle-btn::after{display:none}
   </section>
 </div>
 
+  <!-- Quick navigation / command palette -->
+  <div class="quick-find-backdrop" id="quick-find-backdrop" aria-hidden="true" inert>
+    <section class="quick-find-dialog" id="quick-find-dialog" role="dialog" aria-modal="true" aria-labelledby="quick-find-title" tabindex="-1">
+      <div class="quick-find-head">
+        <div><span class="quick-find-kicker">INFINITY CASTLE // QUICK ACCESS</span><h2 id="quick-find-title">Where would you like to go?</h2></div>
+        <button type="button" class="quick-find-close" id="quick-find-close" aria-label="Close quick find">×</button>
+      </div>
+      <label class="quick-find-input-wrap"><span aria-hidden="true">⌕</span><input id="quick-find-input" type="search" aria-label="Search portfolio destinations" placeholder="Search projects, skills, achievements…" autocomplete="off" /><kbd>ESC</kbd></label>
+      <div class="quick-find-results" id="quick-find-results">
+        <button type="button" class="quick-result" data-jump="0" data-search="home intro hero start"><span class="quick-result-icon">⌂</span><span><b>Entrance Hall</b><small>Introduction and profile overview</small></span><kbd>1</kbd></button>
+        <button type="button" class="quick-result" data-jump="1" data-search="about education iit campus camc gdg clubs bio"><span class="quick-result-icon">◈</span><span><b>Who Am I</b><small>Education and campus roles</small></span><kbd>2</kbd></button>
+        <button type="button" class="quick-result" data-jump="2" data-search="skills react node postgres mongodb javascript sql c++ tools stack"><span class="quick-result-icon">⌘</span><span><b>Skills &amp; Technologies</b><small>Languages, frontend, backend and AI</small></span><kbd>3</kbd></button>
+        <button type="button" class="quick-result" data-jump="3" data-search="projects voice agent campus flow transit database case study github"><span class="quick-result-icon">▤</span><span><b>Projects</b><small>Engineering work and case studies</small></span><kbd>4</kbd></button>
+        <button type="button" class="quick-result" data-jump="4" data-search="achievements codeforces olympiad ioqm rating leadership awards"><span class="quick-result-icon">✦</span><span><b>Achievements</b><small>Competitive programming and leadership</small></span><kbd>5</kbd></button>
+        <button type="button" class="quick-result" data-jump="5" data-search="contact email resume cv hire internship github"><span class="quick-result-icon">↗</span><span><b>Contact</b><small>Get in touch and collaboration</small></span><kbd>6</kbd></button>
+      </div>
+      <p class="quick-find-empty" id="qf-empty" hidden>No matches — try “react”, “resume” or “projects”.</p>
+      <p class="quick-find-foot">TIP: Use <b>Ctrl / ⌘ + K</b> anywhere · Type to filter destinations · Press Enter to open</p>
+    </section>
+  </div>
+  <div class="help-backdrop" id="help-backdrop" aria-hidden="true" inert>
+  <section class="help-dialog" id="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title" tabindex="-1">
+    <div class="help-head"><div><span class="quick-find-kicker">QUICK GUIDE</span><h2 id="help-title">How to explore this portfolio</h2></div><button type="button" class="quick-find-close" id="help-close" aria-label="Close help">×</button></div>
+    <ul class="help-list">
+      <li><b>Scroll / swipe</b><span>Travel through the castle. Each stop is a card: Hero → Who Am I → Skills → Projects → Achievements → Contact.</span></li>
+      <li><b>Side dots / ← →</b><span>Jump straight to a chamber. Every card also has Next / Back buttons at the bottom.</span></li>
+      <li><b>Castle Map <kbd>M</kbd></b><span>Pick any chamber or open a project case study.</span></li>
+      <li><b>Search <kbd>Ctrl</kbd> <kbd>K</kbd></b><span>Type a skill, project or “resume” to jump there.</span></li>
+      <li><b>Lock to read</b><span>Freezes the scene so a long card stays put while you read it.</span></li>
+      <li><b>Cards <kbd>C</kbd> · Shift <kbd>Space</kbd></b><span>Hide the cards to see the castle; Shift rearranges it.</span></li>
+      <li><b>SFX vs Music</b><span>SFX = Biwa plucks &amp; hum (top bar). Music = Infinity Castle theme (bottom-right player).</span></li>
+      <li><b>Simple view</b><span>Prefer a normal page, or the 3D feels slow? Switch to a plain scrolling layout any time.</span></li>
+    </ul>
+  </section>
+</div>
+<div class="help-backdrop" id="welcome-backdrop" aria-hidden="true" inert>
+  <section class="help-dialog" id="welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title" tabindex="-1">
+    <span class="quick-find-kicker">WELCOME · 30-SECOND GUIDE</span>
+    <h2 id="welcome-title" style="margin-top:.35rem;font-size:1.3rem;color:#ffe6c5">Here’s how to explore Ashu’s castle</h2>
+    <ul class="help-list">
+      <li><b>1 · Travel</b><span>Scroll or swipe. Each stop is a card: Hero → Who Am I → Skills → Projects → Achievements → Contact.</span></li>
+      <li><b>2 · Jump</b><span>Use the side dots, the ← → keys, or <kbd>M</kbd> for the Castle Map. You land on the page instantly.</span></li>
+      <li><b>3 · Search</b><span>Press <kbd>Ctrl</kbd> <kbd>K</kbd> and type a skill, project or “resume”.</span></li>
+      <li><b>4 · Read</b><span>Long card? Tap “Lock to read” to freeze the scene. Look around by dragging the background.</span></li>
+      <li><b>5 · Sound</b><span>SFX (top bar) and Music (bottom-right) are separate. Mute either any time.</span></li>
+      <li><b>6 · Stuck?</b><span>Press <kbd>?</kbd> for help, or switch to “Simple view” for a normal scrolling page.</span></li>
+    </ul>
+    <div class="welcome-actions"><label><input type="checkbox" id="welcome-skip"> Don’t show this again</label><button type="button" class="btn-primary" id="welcome-start">Start exploring →</button></div>
+  </section>
+</div>
+<button class="back-to-top" id="back-to-top" type="button" aria-label="Back to entrance" title="Back to entrance">↑</button>
+  <div class="site-toast" id="site-toast" role="status" aria-live="polite"></div>
+
   <!-- Floating Ornate Shoji Panels -->
   <main id="panels-stage">
     <!-- 1) HERO PAGE -->
     <section class="shoji-panel" id="panel-0">
-      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(0, this)">Pin card</button>
+      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(0, this)">Lock to read</button>
       <div class="level-tag">01 // Hero Page</div>
       <p class="hero-eyebrow">COMPUTER SCIENCE · ENGINEERING · PROBLEM SOLVING</p>
       <h1 class="hero-title">Ashu Newatia</h1>
       <p class="hero-subtitle">CSE @ IIT Indore <span aria-hidden="true">|</span> Full-Stack Developer <span aria-hidden="true">|</span> Competitive Programmer</p>
-      <div class="hero-proof" aria-label="Selected profile highlights"><span><b>1630</b><small>Codeforces peak</small></span><i></i><span><b>3</b><small>Featured projects</small></span><i></i><span><b>IIT</b><small>Indore · CSE</small></span></div>
+      <div class="hero-proof" aria-label="Selected profile highlights"><span><b>1655</b><small>Codeforces peak</small></span><i></i><span><b>3</b><small>Featured projects</small></span><i></i><span><b>IIT</b><small>Indore · CSE</small></span></div>
       <div class="availability-chip"><span class="availability-dot"></span> OPEN TO INTERNSHIP &amp; BUILDING OPPORTUNITIES</div>
       <p class="hero-desc">
         Hi, I'm Ashu—a Computer Science undergraduate at IIT Indore who enjoys building full-stack products, real-time AI voice tools, and reliable database systems. I turn ideas into thoughtful, practical software and enjoy solving challenging engineering problems.
@@ -2118,7 +2309,7 @@ html.perf-lite .castle-toggle-btn::after{display:none}
       <div class="hero-actions">
         <button class="btn-primary" type="button" onclick="warpToSection(3)">Explore Projects <span aria-hidden="true">↗</span></button>
         <button class="btn-ghost" type="button" onclick="warpToSection(5)">Get in Touch</button>
-        <a class="hero-resume-link" href="mailto:govind06092007@gmail.com?subject=Resume%20Request">Request resume ↗</a>
+        <a class="hero-resume-link" href="mailto:cse250001011@iiti.ac.in?subject=Resume%20Request&body=Hi%20Ashu%2C%0A%0AI%27d%20like%20to%20request%20your%20latest%20resume.%0A%0AName%3A%20%0ARole%20%2F%20Company%3A%20">Request resume by email ↗</a>
         <button class="btn-ghost hero-sound-control" type="button" onclick="triggerBiwaShift(true)">Pluck Biwa [Space]</button>
         <div class="scroll-cue">
           <span>SCROLL TO TRAVEL</span>
@@ -2130,7 +2321,7 @@ html.perf-lite .castle-toggle-btn::after{display:none}
 
     <!-- 2) WHO AM I -->
     <section class="shoji-panel" id="panel-1">
-      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(1, this)">Pin card</button>
+      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(1, this)">Lock to read</button>
       <div class="level-tag">02 // Who Am I</div>
       <h2 class="section-heading">Who Am I</h2>
       <p class="about-bio">
@@ -2159,7 +2350,7 @@ html.perf-lite .castle-toggle-btn::after{display:none}
 
     <!-- 3) SKILLS AND EXPERTISE -->
     <section class="shoji-panel" id="panel-2">
-      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(2, this)">Pin card</button>
+      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(2, this)">Lock to read</button>
       <div class="level-tag">03 // Skills and Expertise</div>
       <h2 class="section-heading">Skills and Expertise</h2>
       <p class="section-intro">Technologies I use to build interfaces, backend services, real-time systems, and practical software. Grouped by their role in my workflow.</p>
@@ -2217,12 +2408,19 @@ html.perf-lite .castle-toggle-btn::after{display:none}
 
     <!-- 4) PROJECTS -->
     <section class="shoji-panel" id="panel-3">
-      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(3, this)">Pin card</button>
+      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(3, this)">Lock to read</button>
       <div class="level-tag">04 // Projects</div>
       <h2 class="section-heading">Selected Projects</h2>
-      <p class="section-intro">A selection of systems and products I've worked on. Open a case study to see the engineering focus behind each build.</p>
+      <p class="section-intro">Three doors, three builds. Click a door to step inside and see the full project.</p>
+      <div class="project-filter-bar" role="group" aria-label="Filter projects">
+        <span class="filter-caption">FILTER BY FOCUS</span>
+        <button type="button" class="project-filter active" data-filter="all" aria-pressed="true">All work <span>03</span></button>
+        <button type="button" class="project-filter" data-filter="ai" aria-pressed="false">AI &amp; Voice</button>
+        <button type="button" class="project-filter" data-filter="web" aria-pressed="false">Web &amp; Collaboration</button>
+        <button type="button" class="project-filter" data-filter="data" aria-pressed="false">Database</button>
+      </div>
       <div class="projects-grid">
-        <article class="lantern-card">
+        <article class="lantern-card" data-project-category="ai">
           <div>
             <div class="project-num">OCT 2026–PRESENT // VOICE AI</div>
             <h3 class="project-title">Real-Time AI Voice Agent</h3>
@@ -2249,7 +2447,7 @@ html.perf-lite .castle-toggle-btn::after{display:none}
           </div>
         </article>
 
-        <article class="lantern-card">
+        <article class="lantern-card" data-project-category="web">
           <div>
             <div class="project-num">JUN 2026–AUG 2026 // TEAM WORKSPACE</div>
             <h3 class="project-title">Campus Flow: Real-Time Collaborative Workspace</h3>
@@ -2274,7 +2472,7 @@ html.perf-lite .castle-toggle-btn::after{display:none}
           </div>
         </article>
 
-        <article class="lantern-card">
+        <article class="lantern-card" data-project-category="data">
           <div>
             <div class="project-num">OCT 2026 // DATABASE &amp; BACKEND</div>
             <h3 class="project-title">Institute Transit Database System</h3>
@@ -2299,18 +2497,18 @@ html.perf-lite .castle-toggle-btn::after{display:none}
 
     <!-- 5) ACHIEVEMENTS -->
     <section class="shoji-panel" id="panel-4">
-      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(4, this)">Pin card</button>
+      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(4, this)">Lock to read</button>
       <div class="level-tag">05 // Achievements</div>
       <h2 class="section-heading">Achievements &amp; Leadership</h2>
       <p class="section-intro">A snapshot of competitive programming, Olympiad qualifications, and contributions to the campus developer community.</p>
-      <div class="achievement-ribbon"><span>1630</span><div><b>Codeforces Expert</b><small>Peak rating · 2026</small></div><span class="ribbon-divider"></span><span>2024–25</span><div><b>Olympiad qualifications</b><small>IOQM · NSEA · NSEP</small></div></div>
+      <div class="achievement-ribbon"><span>1655</span><div><b>Codeforces Expert</b><small>Peak rating · 2026</small></div><span class="ribbon-divider"></span><span>2024–25</span><div><b>Olympiad qualifications</b><small>IOQM · NSEA · NSEP</small></div></div>
       <div class="ema-grid achievement-grid">
         <div class="ema-plaque achievement-plaque">
           <div class="ema-title">01 / Competitions &amp; Rankings</div>
           <div class="ema-tags">
-            <span class="ema-tag">Codeforces Max Rating: 1630 (Expert, 2026)</span>
-            <span class="ema-tag">SRMC Stage 2 · AIR 76 (2026)</span>
-            <span class="ema-tag">Optiver Integral Cup Stage 2 · AIR 220 (2026)</span>
+            <span class="ema-tag">Codeforces Max Rating: 1655 (Expert, 2026)</span>
+            <span class="ema-tag">SRMC Stage 1 · AIR 76 (2026) [Qualified for stage 2]</span>
+            <span class="ema-tag">Optiver Integral Cup Stage 1 · AIR 220 (2026) [Qualified for stage 2]</span>
           </div>
         </div>
         <div class="ema-plaque achievement-plaque">
@@ -2324,7 +2522,7 @@ html.perf-lite .castle-toggle-btn::after{display:none}
         <div class="ema-plaque achievement-plaque">
           <div class="ema-title">03 / Club &amp; Community Roles</div>
           <div class="ema-tags">
-            <span class="ema-tag">Domain Lead, GDG on Campus IIT Indore (Feb 2026–Present)</span>
+            <span class="ema-tag">Web Dev Domain Lead, GDG IIT Indore (Feb 2026–Present)</span>
             <span class="ema-tag">Volunteer, The Programming Club (Feb 2026–Present)</span>
             <span class="ema-tag">Volunteer, The Math Club (Jan 2026–Present)</span>
             <span class="ema-tag">Member, The Quiz Club (Oct 2025–Present)</span>
@@ -2335,31 +2533,27 @@ html.perf-lite .castle-toggle-btn::after{display:none}
 
     <!-- 6) CONTACT — LET'S BUILD SOMETHING -->
     <section class="shoji-panel" id="panel-5">
-      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(5, this)">Pin card</button>
+      <button type="button" class="reading-toggle" aria-pressed="false" onclick="toggleReading(5, this)">Lock to read</button>
       <div class="level-tag">06 // Contact</div>
       <h2 class="section-heading">Let's Build Something</h2>
       <p class="about-bio">
-        Have an internship opportunity, a project idea, or want to collaborate? Reach out by email or GitHub. My resume is available on request—please contact me and I'll share the latest copy.
+        Have an internship opportunity, a project idea, or want to collaborate? Reach out by email or GitHub. Want my resume? Request it by email below and I'll send the latest copy personally.
       </p>
       <div class="contact-grid">
-        <a class="gate-link" href="mailto:govind06092007@gmail.com">
-          <span class="gate-platform">Personal Email</span>
-          <span class="gate-handle">govind06092007@gmail.com</span>
+        <a class="gate-link" href="https://www.linkedin.com/in/ashunewatia23/">
+          <span class="gate-platform">Linkedin</span>
+          <span class="gate-handle">ashunewatia23</span>
         </a>
         <a class="gate-link" href="https://github.com/AshuNewatia" target="_blank" rel="noopener">
           <span class="gate-platform">GitHub</span>
-          <span class="gate-handle">github.com/AshuNewatia</span>
+          <span class="gate-handle">AshuNewatia</span>
         </a>
-        <a class="gate-link" href="mailto:govind06092007@gmail.com?subject=Resume%20Request">
-          <span class="gate-platform">Resume</span>
-          <span class="gate-handle">Available on request · Contact me ↗</span>
+        <a class="gate-link" href="https://codeforces.com/profile/Ashu23">
+          <span class="gate-platform">Codeforces</span>
+          <span class="gate-handle">Ashu23</span>
         </a>
       </div>
-      <div class="contact-cta"><div><span class="contact-kicker">HAVE A ROLE OR IDEA IN MIND?</span><h3>Let's start a conversation.</h3><p>For internship enquiries, collaborations, or a copy of my resume, send me a message.</p></div><div class="cta-actions"><a class="btn-primary" href="mailto:govind06092007@gmail.com?subject=Portfolio%20Enquiry">Send an email ↗</a><button class="btn-ghost" id="copy-email" type="button" data-email="govind06092007@gmail.com">Copy email</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div></div>
-      <div class="loop-notice">
-        <span>∞ INFINITE CASTLE LOOP ACTIVE — KEEP SCROLLING TO RE-ENTER UPPER CHAMBERS</span>
-        <span aria-hidden="true">▼</span>
-      </div>
+      <div class="contact-cta"><div><span class="contact-kicker">HAVE A ROLE OR IDEA IN MIND?</span><h3>Let's start a conversation.</h3><p>For internship enquiries, collaborations, or a copy of my resume, send me a message.</p></div><div class="cta-actions"><a class="btn-primary" href="mailto:cse250001011@iiti.ac.in?subject=Portfolio%20Enquiry">Send an email ↗</a><button class="btn-ghost" id="copy-email" type="button" data-email="cse250001011@iiti.ac.in">Copy email</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div></div>
     </section>
   </main>
 
@@ -2538,12 +2732,12 @@ html.perf-lite .castle-toggle-btn::after{display:none}
       if (audioEnabled) {
         ensureAudioContext();
         audioIcon.textContent = '🔊';
-        audioLabel.textContent = 'SOUND: ON';
+        audioLabel.textContent = 'SFX: ON';
         setAmbientDrone(true);
         if (playPluck) pulseBiwa();
       } else {
         audioIcon.textContent = '🔇';
-        audioLabel.textContent = 'SOUND: OFF';
+        audioLabel.textContent = 'SFX: OFF';
         setAmbientDrone(false);
         biwaClip.pause();
         biwaClip.currentTime = 0;
@@ -2614,8 +2808,9 @@ window.stopAutoScroll = () => { if (autoScrollEnabled) setAutoScroll(false); };
 // True while the destination map dialog is open (the 3D scene must not react underneath it)
 const mapBackdropEl = document.getElementById('castle-map-backdrop');
 function isMapOpen() {
-  return mapBackdropEl?.classList.contains('open') === true;
+  return mapBackdropEl?.classList.contains('open') === true || !!document.querySelector('.quick-find-backdrop.open, .help-backdrop.open');
 }
+const simpleOn = () => document.documentElement.classList.contains('simple-view');
 
     // ==========================================
     // 2. SLIDING SHOJI GATE PRELOADER
@@ -2663,9 +2858,9 @@ function isMapOpen() {
       }
     }
 
-    preloader.addEventListener('click', () => openShojiPreloader(true));
-    preloader.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openShojiPreloader(true); }
+    preloader.addEventListener('click', (e) => {
+      if (e.target.closest('[data-simple]')) return;
+      openShojiPreloader(e.target.closest('[data-enter]')?.dataset.enter === 'sound');
     });
     function skipCinematicIntro() {
       if (!preloaderOpened || !document.body.classList.contains('cine')) return;
@@ -2678,12 +2873,12 @@ function isMapOpen() {
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') skipCinematicIntro();
     });
-    preloader.focus({ preventScroll: true });
+    document.getElementById('enter-sound')?.focus({ preventScroll: true });
 
     requestAnimationFrame(() => { preloaderBar.style.width = '82%'; });
 window.addEventListener('load', () => {
   preloaderBar.style.width = '100%';
-  preloaderHint.textContent = 'READY — CLICK OR PRESS ENTER TO OPEN GATES';
+  preloaderHint.textContent = 'READY — CHOOSE HOW TO ENTER';
 });
 
     // ==========================================
@@ -3223,7 +3418,7 @@ window.addEventListener('load', () => {
     }
 
     function galleryShift() {
-      return mix(shiftFrom, shiftTo, smooth(reshapePosition, 0, 1));
+      return mix(shiftFrom, shiftTo, 1 - Math.pow(1 - reshapePosition, 3));
     }
 
     function reshapeCastle() {
@@ -3234,7 +3429,7 @@ window.addEventListener('load', () => {
 
     function updateGalleries(dt) {
       if (reshapePosition >= 1) return;
-      reshapePosition = prefersReducedMotion ? 1 : Math.min(1, reshapePosition + dt / 1.1);
+      reshapePosition = prefersReducedMotion ? 1 : Math.min(1, reshapePosition + dt / 0.85);
 
       const rise = galleryShift() * 4.8;
       galleryTransforms[0].makeTranslation(0, rise, 0);
@@ -3519,7 +3714,7 @@ window.addEventListener('load', () => {
 
     function releaseReading() {
       if (!reading) return;
-      reading.button.textContent = 'Pin card';
+      reading.button.textContent = 'Lock to read';
       reading.button.setAttribute('aria-pressed', 'false');
       reading = null;
     }
@@ -3531,7 +3726,7 @@ window.addEventListener('load', () => {
       warpTarget = null;
       scrollInput = 0;
       reading = { index, button };
-      button.textContent = 'Unpin card';
+      button.textContent = 'Unlock';
       button.setAttribute('aria-pressed', 'true');
     };
 
@@ -3550,33 +3745,43 @@ window.addEventListener('load', () => {
       if (!reading) scrollInput += delta;
     }
 
-    function pulseBiwa() {
-      playBiwaPluck();
-      reshapeCastle();
-      if (prefersReducedMotion) return;
-      rollFrom = currentCameraRoll;
-      autoRollFrom = autoRoll;
-      biwaFlash.classList.add('active');
-      clearTimeout(flashTimeout);
-      flashTimeout = setTimeout(() => biwaFlash.classList.remove('active'), 115);
-      stringVibration = 24;
+    // The castle shifts at the exact moment the Biwa pluck starts playing (falls back to instant when SFX is off).
+    function pulseBiwa(extra) {
+      const fire = () => {
+        rollFrom = currentCameraRoll;
+        autoRollFrom = autoRoll;
+        if (extra) extra();
+        reshapeCastle();
+        if (prefersReducedMotion) return;
+        biwaFlash.classList.add('active');
+        clearTimeout(flashTimeout);
+        flashTimeout = setTimeout(() => biwaFlash.classList.remove('active'), 115);
+        stringVibration = 24;
+      };
+      if (!audioEnabled) { fire(); return; }
+      let done = false;
+      // The clip's loud strum lands ~240 ms after playback starts, so the castle moves on that hit.
+      const go = () => { if (done) return; done = true; biwaClip.removeEventListener('playing', go); setTimeout(fire, 240); };
+      biwaClip.currentTime = 0;
+      biwaClip.addEventListener('playing', go);
+      biwaClip.play().then(go).catch(go);
+      setTimeout(go, 300);
     }
 
     window.triggerBiwaShift = function (forceAudio = false) {
-      const startingSound = forceAudio && !audioEnabled;
-      if (startingSound) setAudioState(true, true);
-      else pulseBiwa();
-
-      if (!prefersReducedMotion) {
-        gravityStep++;
-        targetCameraRoll = gravityStep * (Math.PI / 2);
-      }
+      if (forceAudio && !audioEnabled) setAudioState(true, false);
+      pulseBiwa(() => {
+        if (!prefersReducedMotion) {
+          gravityStep++;
+          targetCameraRoll = gravityStep * (Math.PI / 2);
+        }
+      });
     };
 
     biwaShiftBtn.addEventListener('click', () => triggerBiwaShift(true));
 
     window.addEventListener('wheel', (event) => {
-      if (!preloaderOpened || event.ctrlKey || event.deltaY === 0 || isMapOpen()) return;
+      if (!preloaderOpened || event.ctrlKey || event.deltaY === 0 || isMapOpen() || simpleOn()) return;
       if (event.cancelable) event.preventDefault();
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1;
       const delta = THREE.MathUtils.clamp(event.deltaY * unit, -320, 320);
@@ -3600,7 +3805,7 @@ window.addEventListener('load', () => {
     }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
-      if (!preloaderOpened || e.touches.length !== 1 || isMapOpen()) return;
+      if (!preloaderOpened || e.touches.length !== 1 || isMapOpen() || simpleOn()) return;
       const { clientX, clientY } = e.touches[0];
       const deltaX = clientX - touchStartX;
       const deltaY = clientY - touchStartY;
@@ -3624,7 +3829,7 @@ window.addEventListener('load', () => {
     window.addEventListener('touchcancel', () => { touchTarget = null; }, { passive: true });
 
     window.addEventListener('keydown', (e) => {
-      if (!preloaderOpened || isMapOpen()) return;
+      if (!preloaderOpened || isMapOpen() || simpleOn()) return;
       if (e.key === 'Escape') releaseReading();
       if (e.key === 'ArrowDown' || e.key === 'PageDown') {
         e.preventDefault();
@@ -3647,6 +3852,9 @@ window.addEventListener('load', () => {
       const nearestLoop = Math.round((currentScroll - desired) / LOOP_HEIGHT);
       scrollInput = 0;
       warpTarget = nearestLoop * LOOP_HEIGHT + desired;
+      // Land directly on the chosen chamber instead of travelling through the castle
+      currentScroll = warpTarget;
+      warpTarget = null;
     };
 
     let mouseX = 0;
@@ -3720,6 +3928,7 @@ window.addEventListener('load', () => {
       const dt = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
+      if (simpleOn()) { lastFrameTs = performance.now(); return; }
       if (autoScrollEnabled && preloaderOpened && !isMapOpen()) {
         scrollInput += getEffectiveAutoScrollSpeed() * dt * SECTION_STEP;
       }
@@ -3784,7 +3993,7 @@ window.addEventListener('load', () => {
       }
       followTheme(dt);
       updateGalleries(dt);
-      const rollEase = smooth(reshapePosition, 0, 1);
+      const rollEase = 1 - Math.pow(1 - reshapePosition, 3);
       currentCameraRoll = mix(rollFrom, targetCameraRoll, rollEase);
       // Damp toward the target every frame so a new roll target (or a throttled
       // pulse that never re-anchors autoRollFrom) can never snap the camera.
@@ -4225,12 +4434,283 @@ window.addEventListener('load', () => {
         window.setTimeout(() => {
           transition.classList.remove('active');
           window.setTimeout(() => { transitioning = false; }, 120);
-        }, 180);
+        }, 570);
       }
-    }, 760);
+    }, 380);
   };
 })();
 </script>
 
+
+<script>
+/* UX additions: searchable navigation, project filters, and return-to-top */
+(() => {
+  const backdrop = document.getElementById('quick-find-backdrop');
+  const dialog = document.getElementById('quick-find-dialog');
+  const openBtn = document.getElementById('quick-find-open');
+  const closeBtn = document.getElementById('quick-find-close');
+  const search = document.getElementById('quick-find-input');
+  const results = [...document.querySelectorAll('.quick-result')];
+  const backTop = document.getElementById('back-to-top');
+  const toast = document.getElementById('site-toast');
+  if (!backdrop || !dialog || !openBtn || !closeBtn || !search) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let previousFocus = null;
+
+  function openPalette() {
+    previousFocus = document.activeElement;
+    backdrop.inert = false;
+    backdrop.setAttribute('aria-hidden', 'false');
+    backdrop.classList.add('open');
+    window.setTimeout(() => search.focus(), reduceMotion ? 0 : 90);
+  }
+  function closePalette() {
+    backdrop.classList.remove('open');
+    backdrop.setAttribute('aria-hidden', 'true');
+    backdrop.inert = true;
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+  function jump(index) {
+    closePalette();
+    if (typeof window.warpToSection === 'function') window.warpToSection(index);
+  }
+  openBtn.addEventListener('click', openPalette);
+  closeBtn.addEventListener('click', closePalette);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closePalette(); });
+  results.forEach(item => item.addEventListener('click', () => jump(Number(item.dataset.jump))));
+  search.addEventListener('input', () => {
+    const q = search.value.trim().toLowerCase();
+    results.forEach(item => { item.hidden = !(item.textContent + ' ' + (item.dataset.search || '')).toLowerCase().includes(q); });
+  });
+  search.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const first = results.find(item => !item.hidden);
+      if (first) { e.preventDefault(); first.click(); }
+    }
+    if (e.key === 'ArrowDown') {
+      const first = results.find(item => !item.hidden);
+      if (first) { e.preventDefault(); first.focus(); }
+    }
+  });
+  results.forEach((item, i) => item.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      const visible = results.filter(x => !x.hidden);
+      const at = visible.indexOf(item);
+      visible[(at + (e.key === 'ArrowDown' ? 1 : visible.length - 1)) % visible.length]?.focus();
+    }
+    if (e.key === 'Escape') { e.preventDefault(); closePalette(); }
+  }));
+  dialog.addEventListener('keydown', e => {
+    if (e.key !== 'Tab') return;
+    const focusables = [...dialog.querySelectorAll('button:not([disabled]), input:not([disabled])')].filter(x => !x.hidden);
+    if (!focusables.length) return;
+    if (e.shiftKey && document.activeElement === focusables[0]) { e.preventDefault(); focusables.at(-1).focus(); }
+    else if (!e.shiftKey && document.activeElement === focusables.at(-1)) { e.preventDefault(); focusables[0].focus(); }
+  });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      backdrop.classList.contains('open') ? closePalette() : openPalette();
+    } else if (e.key === 'Escape' && backdrop.classList.contains('open')) closePalette();
+  });
+
+  // Focus filters make the projects section easier to scan.
+  const filterButtons = [...document.querySelectorAll('.project-filter')];
+  const projectCards = [...document.querySelectorAll('.projects-grid [data-project-category]')];
+  filterButtons.forEach(button => button.addEventListener('click', () => {
+    const filter = button.dataset.filter;
+    filterButtons.forEach(b => {
+      const active = b === button;
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-pressed', String(active));
+    });
+    projectCards.forEach(card => card.classList.toggle('is-filtered-out', filter !== 'all' && card.dataset.projectCategory !== filter));
+  }));
+
+  function updateBackTop() {
+    const shouldShow = window.scrollY > 420 || document.documentElement.scrollTop > 420;
+    backTop?.classList.toggle('visible', shouldShow);
+  }
+  window.addEventListener('scroll', updateBackTop, { passive: true });
+  updateBackTop();
+  backTop?.addEventListener('click', () => {
+    if (typeof window.warpToSection === 'function') window.warpToSection(0);
+    else window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+
+  // Improve copy feedback with a small consistent toast.
+  const copyStatus = document.getElementById('copy-status');
+  const copyButton = document.getElementById('copy-email');
+  copyButton?.addEventListener('click', () => {
+    const observer = new MutationObserver(() => {
+      if (!copyStatus?.textContent.trim()) return;
+      toast.textContent = copyStatus.textContent;
+      toast.classList.add('show');
+      window.setTimeout(() => toast.classList.remove('show'), 2200);
+      observer.disconnect();
+    });
+    if (copyStatus) observer.observe(copyStatus, { childList: true, characterData: true, subtree: true });
+  });
+})();
+</script>
+
+<script>
+/* UX pass: help, simple view, prev/next, shortcuts, onboarding tip */
+(() => {
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  const store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+  const toast = $('site-toast'); let tt;
+  window.showToast = (m, ms = 3400) => { if (!toast) return; toast.textContent = m; toast.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('show'), ms); };
+  const names = ['Hero', 'Who Am I', 'Skills', 'Projects', 'Achievements', 'Contact'];
+  const dialogOpen = () => !!document.querySelector('.castle-map-backdrop.open, .quick-find-backdrop.open, .help-backdrop.open');
+  const current = () => Number(document.querySelector('.nav-item.active')?.dataset.index || 0);
+  const go = i => window.warpToSection && window.warpToSection((i + 6) % 6);
+
+  // Help dialog
+  const hb = $('help-backdrop'), hd = $('help-dialog'), ho = $('help-open'), hc = $('help-close'); let hf = null;
+  const openHelp = () => { hf = document.activeElement; hb.inert = false; hb.setAttribute('aria-hidden', 'false'); hb.classList.add('open'); setTimeout(() => hc.focus(), 60); };
+  const closeHelp = () => { hb.classList.remove('open'); hb.setAttribute('aria-hidden', 'true'); hb.inert = true; hf?.focus?.(); };
+  ho.addEventListener('click', openHelp); hc.addEventListener('click', closeHelp);
+  hb.addEventListener('click', e => { if (e.target === hb) closeHelp(); });
+  hd.addEventListener('keydown', e => { if (e.key === 'Tab') { e.preventDefault(); hc.focus(); } });
+
+  // Prev / Next footer + tooltips on every card
+  document.querySelectorAll('.shoji-panel').forEach((p, i) => {
+    p.querySelector('.reading-toggle')?.setAttribute('title', 'Freeze the castle so this card stays put while you read');
+    const n = document.createElement('nav'); n.className = 'panel-next'; n.setAttribute('aria-label', 'Chamber navigation');
+    n.innerHTML = (i ? `<button type="button" class="btn-ghost" data-go="${i - 1}">← ${names[i - 1]}</button>` : '<span></span>') +
+      `<button type="button" class="btn-primary" data-go="${(i + 1) % 6}">${i < 5 ? 'Next: ' + names[i + 1] : 'Back to start'} →</button>`;
+    n.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(Number(b.dataset.go)); });
+    p.appendChild(n);
+  });
+
+  // Quick-find empty state
+  const qi = $('quick-find-input');
+  qi?.addEventListener('input', () => { const e = $('qf-empty'); if (e) e.hidden = [...document.querySelectorAll('.quick-result')].some(x => !x.hidden); });
+
+  // Simple (plain page) view
+  const sbtn = $('simple-view-btn'), panelsEl = [...document.querySelectorAll('.shoji-panel')]; let origWarp = null;
+  const jump = i => document.getElementById('panel-' + i)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function setSimple(on, quiet) {
+    if (on === root.classList.contains('simple-view')) return;
+    root.classList.toggle('simple-view', on); root.classList.toggle('no-webgl', on);
+    sbtn.setAttribute('aria-pressed', String(on));
+    $('simple-icon').textContent = on ? '🏯' : '📄'; $('simple-label').textContent = on ? '3D VIEW' : 'SIMPLE VIEW';
+    sbtn.title = on ? 'Return to the 3D castle' : 'Switch to a plain scrolling page (no 3D) — easier on slow devices';
+    if (on) {
+      origWarp = window.warpToSection; window.warpToSection = jump; window.stopAutoScroll?.();
+      try { setCardsHidden(false); releaseReading(); panelsEl.forEach((p, i) => { p.style.cssText = ''; p.inert = false; panelCache[i] = { o: '', t: '', pe: '', v: '' }; }); } catch {}
+      if (!quiet) showToast('Simple view on — scroll normally. Use “3D view” to go back.');
+    } else { if (origWarp) window.warpToSection = origWarp; window.scrollTo(0, 0); }
+    store.set('simpleView', on ? '1' : '0');
+  }
+  if (root.classList.contains('no-webgl')) { sbtn.hidden = true; }
+  else {
+    sbtn.addEventListener('click', () => setSimple(!root.classList.contains('simple-view')));
+    $('enter-simple')?.addEventListener('click', () => setSimple(true));
+    if (store.get('simpleView') === '1') setSimple(true, true);
+    window.addEventListener('scroll', () => {
+      if (!root.classList.contains('simple-view')) return;
+      let k = 0; panelsEl.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * 0.4) k = i; });
+      document.querySelectorAll('.nav-item').forEach((b, i) => b.classList.toggle('active', i === k));
+    }, { passive: true });
+  }
+
+  // Shortcuts: ? help · C cards · ← → chamber
+  document.addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.('input, textarea, select')) return;
+    if (e.key === 'Escape' && hb.classList.contains('open')) { closeHelp(); return; }
+    const ready = document.body.classList.contains('entered') || root.classList.contains('simple-view');
+    if (!ready) return;
+    if (e.key === '?' || (e.key === 'h' || e.key === 'H')) { e.preventDefault(); hb.classList.contains('open') ? closeHelp() : openHelp(); return; }
+    if (dialogOpen()) return;
+    if ((e.key === 'c' || e.key === 'C') && !root.classList.contains('simple-view')) { $('cards-toggle-btn')?.click(); }
+    else if (e.key === 'ArrowRight' && !e.target.closest?.('a')) { go(current() + 1); }
+    else if (e.key === 'ArrowLeft' && !e.target.closest?.('a')) { go(current() - 1); }
+  });
+
+  $('cards-toggle-btn')?.addEventListener('click', () => { if (document.body.classList.contains('cards-hidden')) showToast('Cards hidden — press C or click Cards to bring them back.'); });
+
+  // Welcome instructions shown when the visitor enters
+  const wb = $('welcome-backdrop'), wc = $('welcome-start'), wk = $('welcome-skip');
+  const closeWelcome = () => { if (wk.checked) store.set('welcomeOff', '1'); wb.classList.remove('open'); wb.setAttribute('aria-hidden', 'true'); wb.inert = true; };
+  wc.addEventListener('click', closeWelcome);
+  wb.addEventListener('keydown', e => { if (e.key === 'Escape') closeWelcome(); if (e.key === 'Tab') { e.preventDefault(); (document.activeElement === wc ? wk : wc).focus(); } });
+  if (store.get('welcomeOff') !== '1') {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; let shown = false;
+    const show = () => { if (shown) return; shown = true; wb.inert = false; wb.setAttribute('aria-hidden', 'false'); wb.classList.add('open'); setTimeout(() => wc.focus(), 80); };
+    if (root.classList.contains('simple-view')) setTimeout(show, 700);
+    new MutationObserver((_, o) => { if (document.body.classList.contains('entered')) { o.disconnect(); setTimeout(show, reduce ? 500 : 4300); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+})();
+</script>
+<script>
+/* Cooler UI: floating embers + card spotlight/tilt */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) return;
+  const e = document.createElement('div'); e.id = 'embers'; e.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('i');
+    d.style.cssText = `left:${Math.random() * 100}%;--dx:${(Math.random() - .5) * 120}px;animation-duration:${9 + Math.random() * 9}s;animation-delay:${-Math.random() * 14}s;width:${2 + Math.random() * 3}px;height:${2 + Math.random() * 3}px`;
+    e.appendChild(d);
+  }
+  document.body.appendChild(e);
+  const fine = matchMedia('(pointer: fine)').matches;
+  document.querySelectorAll('.lantern-card, .ema-plaque, .gate-link').forEach(c => {
+    c.insertAdjacentHTML('beforeend', '<i class="card-spot" aria-hidden="true"></i>');
+    if (!fine) return;
+    c.addEventListener('pointermove', ev => {
+      const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+      c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+      if (c.classList.contains('lantern-card')) { c.style.setProperty('--ry', ((x - .5) * 6) + 'deg'); c.style.setProperty('--rx', ((.5 - y) * 5) + 'deg'); }
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+})();
+</script>
+<script>
+/* Project doors: compact door tiles open a full-detail dialog (no long card scrolling) */
+(() => {
+  const cards = [...document.querySelectorAll('#panel-3 .lantern-card')], bar = document.querySelector('#panel-3 .project-filter-bar');
+  if (!cards.length || !bar) return;
+  const grid = document.createElement('div'); grid.className = 'door-grid';
+  const tiles = cards.map((c, i) => {
+    const t = document.createElement('button'); t.type = 'button'; t.className = 'door-tile'; t.dataset.projectCategory = c.dataset.projectCategory;
+    const title = c.querySelector('.project-title').textContent.trim();
+    t.setAttribute('aria-haspopup', 'dialog'); t.setAttribute('aria-label', 'Open project: ' + title);
+    t.innerHTML = `<span class="door-leaf l"></span><span class="door-leaf r"></span><span class="door-label"><span class="door-plaque"><span class="project-num">${c.querySelector('.project-num').innerHTML}</span><b>${title}</b><em>OPEN DOOR ▸</em></span></span>`;
+    t.addEventListener('click', () => openProject(i)); grid.appendChild(t); return t;
+  });
+  bar.insertAdjacentElement('afterend', grid);
+  document.querySelectorAll('.project-filter').forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter; tiles.forEach(t => t.classList.toggle('is-filtered-out', f !== 'all' && t.dataset.projectCategory !== f));
+  }));
+
+  const bd = document.createElement('div'); bd.className = 'help-backdrop'; bd.inert = true; bd.setAttribute('aria-hidden', 'true');
+  bd.innerHTML = '<section class="help-dialog project-dialog" role="dialog" aria-modal="true" aria-labelledby="pd-title" tabindex="-1"><div class="help-head"><div><div class="project-num" id="pd-num"></div><h2 class="pd-title" id="pd-title"></h2></div><button type="button" class="quick-find-close" id="pd-close" aria-label="Close project">×</button></div><div id="pd-body"></div></section>';
+  document.body.appendChild(bd);
+  const num = bd.querySelector('#pd-num'), ttl = bd.querySelector('#pd-title'), body = bd.querySelector('#pd-body'), close = bd.querySelector('#pd-close');
+  let cur = -1;
+  function openProject(i) {
+    const c = cards[i]; if (!c || bd.classList.contains('open')) return; cur = i;
+    num.innerHTML = c.querySelector('.project-num').innerHTML; ttl.textContent = c.querySelector('.project-title').textContent;
+    const q = sel => c.querySelector(sel)?.outerHTML || '';
+    body.innerHTML = q('.project-desc') + q('.architecture-strip') + `<div class="project-detail-body">${c.querySelector('.project-detail-body')?.innerHTML || ''}</div><span class="stack-label">TECH STACK</span>` + q('.ema-tags') + q('.project-links');
+    tiles[i].classList.add('open');
+    setTimeout(() => { bd.inert = false; bd.setAttribute('aria-hidden', 'false'); bd.classList.add('open'); close.focus(); }, 480);
+  }
+  function closeProject() {
+    bd.classList.remove('open'); bd.setAttribute('aria-hidden', 'true'); bd.inert = true;
+    const t = tiles[cur]; if (t) { t.classList.remove('open'); t.focus({ preventScroll: true }); }
+  }
+  close.addEventListener('click', closeProject);
+  bd.addEventListener('click', e => { if (e.target === bd) closeProject(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && bd.classList.contains('open')) closeProject(); });
+  // Castle Map project gates: land on Projects, then open that door
+  document.querySelectorAll('[data-project]').forEach(b => b.addEventListener('click', () => setTimeout(() => openProject(Number(b.dataset.project)), 1100)));
+})();
+</script>
 </body>
 </html>
