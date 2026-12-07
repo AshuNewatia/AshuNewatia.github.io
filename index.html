@@ -2097,6 +2097,93 @@ html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
 .preloader-seal{width:76px;height:76px;overflow:hidden;border-radius:50%}
 .preloader-seal img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;object-fit:cover;display:block}
 .preloader-seal::after{z-index:1;border-radius:50%}
+
+/* ===== THEME TRACK SELECTOR ===== */
+.castle-tracks{display:flex;gap:.28rem;align-items:center}
+.castle-track{width:26px;height:26px;padding:0;border-radius:50%;border:1px solid rgba(255,170,68,.4);background:rgba(255,170,68,.06);color:var(--parchment-muted);font:700 .6rem 'Cinzel',serif;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s,border-color .2s}
+.castle-track:hover{border-color:var(--amber-bright);color:var(--amber-bright)}
+.castle-track.active{background:var(--amber);color:#160904;border-color:var(--amber-bright);box-shadow:0 0 12px var(--amber-glow)}
+@media(max-width:1100px),(max-height:540px){.castle-player{flex-wrap:wrap;justify-content:center;max-width:110px}}
+
+/* ===== ALIVE: door light, chamber titles, cursor lantern, biwa-synced HUD ===== */
+.door-beam{position:absolute;left:50%;top:-10%;bottom:-10%;width:4px;margin-left:-2px;z-index:1;pointer-events:none;opacity:0;background:linear-gradient(#fff6d8,#ffc46b);box-shadow:0 0 30px 10px rgba(255,190,90,.9)}
+.door-tile.open .door-beam{animation:doorBeam .95s ease-out forwards}
+@keyframes doorBeam{0%{opacity:0;transform:scaleX(.2)}30%{opacity:1;transform:scaleX(5)}100%{opacity:0;transform:scaleX(46)}}
+#cursor-light{position:fixed;left:0;top:0;width:400px;height:400px;z-index:15;pointer-events:none;opacity:0;transition:opacity .4s;mix-blend-mode:screen;will-change:transform;background:radial-gradient(circle,rgba(255,176,80,.2),rgba(255,140,50,.07) 40%,transparent 68%)}
+html.no-webgl #cursor-light,html.perf-lite #cursor-light{display:none}
+@keyframes beatPulse{0%{box-shadow:0 0 0 0 rgba(255,170,68,0)}20%{box-shadow:0 0 22px 3px rgba(255,180,80,.75);border-color:#ffc46b}100%{box-shadow:0 0 0 0 rgba(255,170,68,0)}}
+@keyframes navBeat{0%{filter:brightness(1)}20%{filter:brightness(2.2) drop-shadow(0 0 10px #ffb04a)}100%{filter:brightness(1)}}
+body.biwa-beat .hud-pill,body.biwa-beat .quick-find-trigger{animation:beatPulse .7s ease-out}
+body.biwa-beat .nav-item.active{animation:navBeat .7s ease-out}
+@media(prefers-reduced-motion:reduce){#cursor-light,.door-beam{display:none}body.biwa-beat *{animation:none!important}}
+
+/* ===== TIMELINE + CURRENTLY BUILDING ===== */
+.timeline{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin:1.5rem 0 0;padding:1.7rem 0 0;list-style:none}
+.timeline::before{content:'';position:absolute;left:0;right:0;top:.5rem;height:2px;background:linear-gradient(90deg,transparent,#ffbe70 6%,#ffbe70 94%,transparent);box-shadow:0 0 10px rgba(255,170,68,.5)}
+.tl-item{position:relative;display:flex;flex-direction:column;gap:.25rem;padding:.75rem .65rem;border:1px solid rgba(255,190,112,.24);border-radius:5px;background:rgba(40,20,12,.55);transition:border-color .25s,transform .25s}
+.tl-item:hover{border-color:var(--amber-bright);transform:translateY(-3px)}
+.tl-item::before{content:'';position:absolute;top:-1.45rem;left:.9rem;width:11px;height:11px;transform:rotate(45deg);background:var(--amber);box-shadow:0 0 12px var(--amber-glow)}
+.tl-item::after{content:'';position:absolute;top:-.95rem;left:calc(.9rem + 5px);width:1px;height:.95rem;background:rgba(255,190,112,.5)}
+.tl-item.latest::before{background:var(--crimson);box-shadow:0 0 16px var(--crimson-glow);animation:tlPulse 2s ease-in-out infinite}
+@keyframes tlPulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(45deg) scale(1.35)}}
+.tl-date{font:.6rem 'Share Tech Mono',monospace;letter-spacing:.14em;color:var(--amber)}
+.tl-item b{font:700 .8rem/1.3 'Cinzel',serif;color:#ffe6c5}
+.tl-t{font-size:.72rem;line-height:1.5;color:var(--parchment-muted)}
+@media(max-width:980px){.timeline{grid-template-columns:1fr;padding:0 0 0 1.6rem}.timeline::before{left:.5rem;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(#ffbe70,rgba(255,190,112,.3))}.tl-item::before{top:1rem;left:-1.5rem}.tl-item::after{top:1.2rem;left:-1rem;width:.8rem;height:1px}}
+@media(prefers-reduced-motion:reduce){.tl-item.latest::before,.building-gear,.building-cursor{animation:none}}
+.building-chip{display:flex;width:fit-content;max-width:100%;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.55rem 0 0;padding:.42rem .8rem;border:1px dashed rgba(255,190,112,.5);border-radius:999px;background:rgba(255,170,68,.07)}
+.building-gear{color:var(--amber-bright);display:inline-block;animation:gearSpin 6s linear infinite}
+@keyframes gearSpin{to{transform:rotate(360deg)}}
+.building-label{font:.6rem 'Share Tech Mono',monospace;letter-spacing:.16em;color:rgba(246,236,215,.65)}
+.building-chip b{font:700 .82rem 'Cinzel',serif;color:var(--amber-bright);letter-spacing:.06em}
+.building-cursor{display:inline-block;width:7px;height:14px;background:var(--amber-bright);animation:cursorBlink 1s steps(2) infinite}
+@keyframes cursorBlink{50%{opacity:0}}
+
+/* ===== BRIGHTER TEXT ===== */
+:root{--parchment:#fff3dc;--parchment-muted:#ecdcbd}
+.shoji-panel{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.shoji-panel .section-heading{background:linear-gradient(95deg,#fff6df,#ffd186 50%,#ffa549);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 2px 16px rgba(255,150,50,.45));letter-spacing:.04em}
+.shoji-panel .section-intro,.shoji-panel .about-bio,.shoji-panel .hero-desc,.shoji-panel .project-desc{color:#f3e6ca;line-height:1.78}
+.shoji-panel strong{color:#ffd48a;font-weight:700}
+.shoji-panel .hero-eyebrow{color:#ffc46b;text-shadow:0 0 14px rgba(255,150,50,.5)}
+.shoji-panel .hero-subtitle{color:#ffe4b6;text-shadow:0 0 20px rgba(255,150,50,.35)}
+.shoji-panel .ema-title{color:#ffd9a0;text-shadow:0 0 14px rgba(255,150,50,.35)}
+.shoji-panel .ema-tag{color:#fff0d2;background:rgba(255,170,68,.12);border-color:rgba(255,190,112,.45);transition:background .2s,transform .2s,box-shadow .2s}
+.shoji-panel .ema-tag:hover{background:rgba(255,170,68,.26);transform:translateY(-2px);box-shadow:0 0 14px rgba(255,170,68,.4)}
+.hero-proof b,.achievement-ribbon>span:not(.ribbon-divider){background:linear-gradient(#fff6de,#ffb454);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 10px rgba(255,150,50,.4))}
+.tl-t{color:#f0e2c4}.tl-item b{text-shadow:0 0 12px rgba(255,150,50,.4)}
+/* ===== ANIMATIONS (replay each time a chamber is entered) ===== */
+.shoji-panel.is-active .section-heading{animation:headReveal 1s cubic-bezier(.22,1,.36,1) both}
+@keyframes headReveal{from{opacity:0;letter-spacing:.3em;filter:blur(9px) drop-shadow(0 2px 16px rgba(255,150,50,.45));transform:translateY(14px)}to{opacity:1;letter-spacing:.04em;filter:blur(0) drop-shadow(0 2px 16px rgba(255,150,50,.45));transform:none}}
+.shoji-panel.is-active .section-intro,.shoji-panel.is-active .about-bio{animation:fadeUp .8s .25s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.shoji-panel.is-active .ema-plaque{animation:plaqueIn .75s cubic-bezier(.22,1,.36,1) backwards}
+.shoji-panel.is-active .ema-plaque:nth-child(2){animation-delay:.12s}.shoji-panel.is-active .ema-plaque:nth-child(3){animation-delay:.24s}.shoji-panel.is-active .ema-plaque:nth-child(4){animation-delay:.36s}
+@keyframes plaqueIn{from{opacity:0;transform:translateY(26px) rotateX(18deg)}to{opacity:1;transform:none}}
+.shoji-panel.is-active .ema-tag{animation:tagPop .5s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(.35s + var(--i,0) * 70ms)}
+@keyframes tagPop{from{opacity:0;transform:scale(.6) translateY(8px)}to{opacity:1;transform:none}}
+.shoji-panel.is-active .timeline::before{transform-origin:left;animation:tlLine 1.5s cubic-bezier(.4,0,.2,1) backwards}
+@keyframes tlLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.shoji-panel.is-active .tl-item{animation:tlRise .75s cubic-bezier(.22,1,.36,1) backwards;animation-delay:calc(.3s + var(--i,0) * .18s)}
+@keyframes tlRise{from{opacity:0;transform:translateY(28px) scale(.92)}to{opacity:1;transform:none}}
+.shoji-panel.is-active .tl-item::before{animation:dotPop .55s cubic-bezier(.34,1.56,.64,1) backwards;animation-delay:calc(.45s + var(--i,0) * .18s)}
+.shoji-panel.is-active .tl-item.latest::before{animation:dotPop .55s cubic-bezier(.34,1.56,.64,1) 1.3s backwards,tlPulse 2s ease-in-out 1.9s infinite}
+@keyframes dotPop{from{transform:rotate(45deg) scale(0);opacity:0}to{transform:rotate(45deg) scale(1);opacity:1}}
+.timeline::after{content:'';position:absolute;top:calc(.5rem - 3px);left:0;width:8px;height:8px;border-radius:50%;background:#fff6d8;box-shadow:0 0 14px 5px rgba(255,190,90,.9);opacity:0;animation:tlSpark 5.5s ease-in-out 1.8s infinite}
+@keyframes tlSpark{0%{left:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+@media(max-width:980px){.timeline::after{display:none}}
+.door-tile{animation:doorBob 5s ease-in-out infinite}
+.door-tile:nth-child(2){animation-delay:-1.7s}.door-tile:nth-child(3){animation-delay:-3.3s}
+@keyframes doorBob{50%{translate:0 -5px}}
+.door-tile::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,230,170,.38) 50%,transparent 60%);transform:translateX(-130%);animation:doorSheen 6s ease-in-out infinite}
+.door-tile:nth-child(2)::after{animation-delay:1.2s}.door-tile:nth-child(3)::after{animation-delay:2.4s}
+@keyframes doorSheen{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.hero-actions .btn-primary{animation:ctaPulse 2.8s ease-out infinite}
+@keyframes ctaPulse{0%{box-shadow:0 0 0 0 rgba(194,29,36,.55)}70%,100%{box-shadow:0 0 0 16px rgba(194,29,36,0)}}
+.gate-link{transition:transform .25s,border-color .25s,box-shadow .25s}
+.gate-link:hover{transform:translateX(6px);box-shadow:0 0 26px rgba(255,170,68,.3)}
+html.perf-lite .door-tile,html.perf-lite .door-tile::after,html.perf-lite .timeline::after,html.perf-lite .hero-actions .btn-primary{animation:none}
+@media(prefers-reduced-motion:reduce){.shoji-panel.is-active *,.door-tile,.door-tile::after,.timeline::after,.hero-actions .btn-primary{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2269,7 +2356,7 @@ html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
       <li><b>Search <kbd>Ctrl</kbd> <kbd>K</kbd></b><span>Type a skill, project or “resume” to jump there.</span></li>
       <li><b>Lock to read</b><span>Freezes the scene so a long card stays put while you read it.</span></li>
       <li><b>Cards <kbd>C</kbd> · Shift <kbd>Space</kbd></b><span>Hide the cards to see the castle; Shift rearranges it.</span></li>
-      <li><b>SFX vs Music</b><span>SFX = Biwa plucks &amp; hum (top bar). Music = Infinity Castle theme (bottom-right player).</span></li>
+      <li><b>SFX vs Music</b><span>SFX = Biwa plucks &amp; hum (top bar). Music = Infinity Castle theme (bottom-right player — pick version I or II).</span></li>
       <li><b>Simple view</b><span>Prefer a normal page, or the 3D feels slow? Switch to a plain scrolling layout any time.</span></li>
     </ul>
   </section>
@@ -2303,6 +2390,7 @@ html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
       <p class="hero-subtitle">CSE @ IIT Indore <span aria-hidden="true">|</span> Full-Stack Developer <span aria-hidden="true">|</span> Competitive Programmer</p>
       <div class="hero-proof" aria-label="Selected profile highlights"><span><b>1655</b><small>Codeforces peak</small></span><i></i><span><b>3</b><small>Featured projects</small></span><i></i><span><b>IIT</b><small>Indore · CSE</small></span></div>
       <div class="availability-chip"><span class="availability-dot"></span> OPEN TO INTERNSHIP &amp; BUILDING OPPORTUNITIES</div>
+      <div class="building-chip" title="What I'm working on right now"><span class="building-gear" aria-hidden="true">⚙</span><span class="building-label">CURRENTLY BUILDING</span><b>Campus OLX</b><i class="building-cursor" aria-hidden="true"></i></div>
       <p class="hero-desc">
         Hi, I'm Ashu—a Computer Science undergraduate at IIT Indore who enjoys building full-stack products, real-time AI voice tools, and reliable database systems. I turn ideas into thoughtful, practical software and enjoy solving challenging engineering problems.
       </p>
@@ -2502,33 +2590,13 @@ html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
       <h2 class="section-heading">Achievements &amp; Leadership</h2>
       <p class="section-intro">A snapshot of competitive programming, Olympiad qualifications, and contributions to the campus developer community.</p>
       <div class="achievement-ribbon"><span>1655</span><div><b>Codeforces Expert</b><small>Peak rating · 2026</small></div><span class="ribbon-divider"></span><span>2024–25</span><div><b>Olympiad qualifications</b><small>IOQM · NSEA · NSEP</small></div></div>
-      <div class="ema-grid achievement-grid">
-        <div class="ema-plaque achievement-plaque">
-          <div class="ema-title">01 / Competitions &amp; Rankings</div>
-          <div class="ema-tags">
-            <span class="ema-tag">Codeforces Max Rating: 1655 (Expert, 2026)</span>
-            <span class="ema-tag">SRMC Stage 1 · AIR 76 (2026) [Qualified for stage 2]</span>
-            <span class="ema-tag">Optiver Integral Cup Stage 1 · AIR 220 (2026) [Qualified for stage 2]</span>
-          </div>
-        </div>
-        <div class="ema-plaque achievement-plaque">
-          <div class="ema-title">02 / Olympiads</div>
-          <div class="ema-tags">
-            <span class="ema-tag">IOQM Qualified (2024, 2025)</span>
-            <span class="ema-tag">NSEA Qualified (2024)</span>
-            <span class="ema-tag">NSEP Qualified (2025)</span>
-          </div>
-        </div>
-        <div class="ema-plaque achievement-plaque">
-          <div class="ema-title">03 / Club &amp; Community Roles</div>
-          <div class="ema-tags">
-            <span class="ema-tag">Web Dev Domain Lead, GDG IIT Indore (Feb 2026–Present)</span>
-            <span class="ema-tag">Volunteer, The Programming Club (Feb 2026–Present)</span>
-            <span class="ema-tag">Volunteer, The Math Club (Jan 2026–Present)</span>
-            <span class="ema-tag">Member, The Quiz Club (Oct 2025–Present)</span>
-          </div>
-        </div>
-      </div>
+      <ol class="timeline" aria-label="Achievements timeline">
+        <li class="tl-item"><span class="tl-date">2024</span><b>Olympiad start</b><span class="tl-t">IOQM qualified</span><span class="tl-t">NSEA qualified</span></li>
+        <li class="tl-item"><span class="tl-date">2025</span><b>Olympiads continue</b><span class="tl-t">IOQM qualified again</span><span class="tl-t">NSEP qualified</span></li>
+        <li class="tl-item"><span class="tl-date">OCT 2025 – JAN 2026</span><b>Campus clubs</b><span class="tl-t">Member, The Quiz Club</span><span class="tl-t">Volunteer, The Math Club</span></li>
+        <li class="tl-item"><span class="tl-date">FEB 2026</span><b>Leadership</b><span class="tl-t">Domain Lead, GDG on Campus IIT Indore</span><span class="tl-t">Volunteer, The Programming Club</span></li>
+        <li class="tl-item latest"><span class="tl-date">2026</span><b>Competitive peak</b><span class="tl-t">Codeforces Expert · 1655</span><span class="tl-t">SRMC Stage 2 · AIR 76</span><span class="tl-t">Optiver Integral Cup Stage 2 · AIR 220</span></li>
+      </ol>
     </section>
 
     <!-- 6) CONTACT — LET'S BUILD SOMETHING -->
@@ -2540,20 +2608,24 @@ html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
         Have an internship opportunity, a project idea, or want to collaborate? Reach out by email or GitHub. Want my resume? Request it by email below and I'll send the latest copy personally.
       </p>
       <div class="contact-grid">
-        <a class="gate-link" href="https://www.linkedin.com/in/ashunewatia23/">
-          <span class="gate-platform">Linkedin</span>
-          <span class="gate-handle">ashunewatia23</span>
+        <a class="gate-link" href="mailto:cse250001011@iiti.ac.in">
+          <span class="gate-platform">Email</span>
+          <span class="gate-handle">cse250001011@iiti.ac.in</span>
         </a>
         <a class="gate-link" href="https://github.com/AshuNewatia" target="_blank" rel="noopener">
           <span class="gate-platform">GitHub</span>
-          <span class="gate-handle">AshuNewatia</span>
+          <span class="gate-handle">github.com/AshuNewatia</span>
         </a>
-        <a class="gate-link" href="https://codeforces.com/profile/Ashu23">
-          <span class="gate-platform">Codeforces</span>
-          <span class="gate-handle">Ashu23</span>
+        <a class="gate-link" href="mailto:cse250001011@iiti.ac.in?subject=Resume%20Request&body=Hi%20Ashu%2C%0A%0AI%27d%20like%20to%20request%20your%20latest%20resume.%0A%0AName%3A%20%0ARole%20%2F%20Company%3A%20">
+          <span class="gate-platform">Resume</span>
+          <span class="gate-handle">Request by email · I’ll send the latest copy ↗</span>
         </a>
       </div>
       <div class="contact-cta"><div><span class="contact-kicker">HAVE A ROLE OR IDEA IN MIND?</span><h3>Let's start a conversation.</h3><p>For internship enquiries, collaborations, or a copy of my resume, send me a message.</p></div><div class="cta-actions"><a class="btn-primary" href="mailto:cse250001011@iiti.ac.in?subject=Portfolio%20Enquiry">Send an email ↗</a><button class="btn-ghost" id="copy-email" type="button" data-email="cse250001011@iiti.ac.in">Copy email</button><span class="copy-status" id="copy-status" role="status" aria-live="polite"></span></div></div>
+      <div class="loop-notice">
+        <span>∞ INFINITE CASTLE LOOP ACTIVE — KEEP SCROLLING TO RE-ENTER UPPER CHAMBERS</span>
+        <span aria-hidden="true">▼</span>
+      </div>
     </section>
   </main>
 
@@ -2571,6 +2643,11 @@ html.no-webgl #intro-fx,html.perf-lite #intro-fx{display:none}
     <div class="castle-meta">
       <span class="castle-title">Infinity Castle Theme</span>
       <span class="castle-status" id="castleStatus">Loop • Paused</span>
+    </div>
+
+    <div class="castle-tracks" role="group" aria-label="Choose Infinity Castle theme version">
+      <button type="button" class="castle-track active" data-track="0" aria-pressed="true" title="Theme I — original" aria-label="Theme I, original">I</button>
+      <button type="button" class="castle-track" data-track="1" aria-pressed="false" title="Theme II" aria-label="Theme II">II</button>
     </div>
 
     <div class="castle-bass-waves" id="castleBassWaves" aria-hidden="true">
@@ -3149,6 +3226,24 @@ window.addEventListener('load', () => {
     const distantPaper = new THREE.MeshBasicMaterial({ map: shojiTexture, side: THREE.DoubleSide, color: 0xa26442 });
     const fusuma = new THREE.MeshBasicMaterial({ map: fusumaTexture, color: 0xf3b981 });
     const lantern = new THREE.MeshBasicMaterial({ color: 0xffb962 });
+    // Castle decoration materials: vermilion torii, red paper lanterns, kanji banners
+    const vermilion = new THREE.MeshBasicMaterial({ color: 0xb02a1f });
+    const lacquer = new THREE.MeshBasicMaterial({ color: 0x1b0f0c });
+    const redLantern = new THREE.MeshBasicMaterial({ color: 0xe0402e });
+    const cord = new THREE.MeshBasicMaterial({ color: 0x2b1a12 });
+    function createBannerTexture() {
+      const c = document.createElement('canvas'); c.width = 180; c.height = 400;
+      const x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 0, 0, 400); g.addColorStop(0, '#9a1f22'); g.addColorStop(1, '#4a0c0e');
+      x.fillStyle = g; x.fillRect(0, 0, 180, 400);
+      x.strokeStyle = '#e0a850'; x.lineWidth = 6; x.strokeRect(9, 9, 162, 382);
+      x.lineWidth = 2; x.strokeRect(20, 20, 140, 360);
+      x.fillStyle = '#f3c978'; x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.font = '700 84px "Noto Serif JP","Yu Mincho","Hiragino Mincho ProN","MS Mincho",serif';
+      ['無', '限', '城'].forEach((ch, i) => x.fillText(ch, 90, 96 + i * 104));
+      return new THREE.CanvasTexture(c);
+    }
+    const banner = new THREE.MeshBasicMaterial({ map: createBannerTexture(), side: THREE.DoubleSide, color: 0xdca58e });
     const box = new THREE.BoxGeometry(1, 1, 1);
     const plane = new THREE.PlaneGeometry(1, 1);
     const pose = new THREE.Object3D();
@@ -3308,6 +3403,31 @@ window.addEventListener('load', () => {
       lamp(wingX - 4.8, 20, wingZ + 4.6);
 
       movingTier = -1;
+      // ---- Decorations: strings of red paper lanterns under the top frame, kanji banners on the piers ----
+      const sr = n => { const v = Math.sin((variant * 31 + n) * 12.9898) * 43758.5453; return v - Math.floor(v); };
+      function redLamp(x, y, z) {
+        part(redLantern, x, y, z, 1.5, 2.1, 1.5);
+        part(trim, x, y + 1.15, z, 1.0, 0.18, 1.0);
+        part(trim, x, y - 1.15, z, 1.0, 0.18, 1.0);
+        lights.push({ position: new THREE.Vector3(x, y, z), tier: -1 });
+      }
+      for (const side of [-1, 1]) {
+        for (let k = -2; k <= 2; k++) {
+          const along = k * 11 + (sr(k + side * 7) - 0.5) * 3;
+          const lenA = 5 + sr(k * 3 + side) * 8;
+          part(cord, along, BAY / 2 - lenA / 2, side * pier, 0.1, lenA, 0.1);
+          redLamp(along, BAY / 2 - lenA - 1.0, side * pier);
+          const lenB = 5 + sr(k * 5 + side + 9) * 8;
+          part(cord, side * pier, BAY / 2 - lenB / 2, along, 0.1, lenB, 0.1);
+          redLamp(side * pier, BAY / 2 - lenB - 1.0, along);
+        }
+      }
+      for (const px of [-pier, pier]) {
+        for (const pz of [-pier, pier]) {
+          part(banner, px - Math.sign(px) * 1.25, 33.5, pz, 3.6, 8, 0, Math.PI / 2);
+          part(banner, px, 33.5, pz - Math.sign(pz) * 1.25, 3.6, 8, 0);
+        }
+      }
       for (const side of [-1, 1]) {
         part(timber, side * pier, 0, BAY / 2, 1.32, BAY, 1.32);
         part(timber, BAY / 2, 0, side * pier, 1.32, BAY, 1.32);
@@ -3337,6 +3457,20 @@ window.addEventListener('load', () => {
         part(roof, 0, 4.28, 0, 15.4, 0.58, 3.0, 0, face);
         part(trim, 0, 3.87, 1.44, 14.2, 0.16, 0.16, 0, face);
         part(trim, 0, 3.87, -1.44, 14.2, 0.16, 0.16, 0, face);
+        // Vermilion torii arch standing just beyond each gate
+        for (const side of [-1, 1]) {
+          part(vermilion, side * 22.5, 3.0, 3.4, 1.9, 16, 1.9, 0, face);
+          part(lacquer, side * 22.5, -4.6, 3.4, 2.5, 1.0, 2.5, 0, face);
+        }
+        part(vermilion, 0, 7.4, 3.4, 47, 0.85, 1.0, 0, face);
+        part(vermilion, 0, 11.3, 3.4, 54, 1.3, 3.0, 0, face);
+        part(lacquer, 0, 12.2, 3.4, 57, 0.55, 3.5, 0, face);
+        part(trim, 0, 9.35, 3.4, 4.2, 2.6, 0.35, 0, face);
+        for (const side of [-1, 1]) {
+          part(cord, side * 14, 10.0, 3.4, 0.12, 1.3, 0.12, 0, face);
+          part(trim, side * 14, 8.9, 3.4, 1.5, 1.7, 1.5, 0, face);
+          part(lacquer, side * 14, 7.95, 3.4, 1.0, 0.2, 1.0, 0, face);
+        }
 
         const doorFrame = new THREE.Group();
         doorFrame.position.copy(face.center);
@@ -3400,11 +3534,19 @@ window.addEventListener('load', () => {
       let level = 0;
       if (!themeAudio.paused && !themeAudio.muted && themeAudio.volume > 0 && !prefersReducedMotion) {
         const t = themeAudio.currentTime;
-        const sample = Math.min(t * 25, bassEnvelope.length - 1);
+        // Theme I uses the measured cues; Theme II uses its own cue list (window.themeTrack.accents) or a steady pulse.
+        const alt = (window.themeTrack?.index || 0) > 0;
+        const sample = alt ? 0 : Math.min(t * 25, bassEnvelope.length - 1);
         const i = Math.floor(sample);
-        level = mix(bassEnvelope[i], bassEnvelope[Math.min(i + 1, bassEnvelope.length - 1)], sample - i) * themeAudio.volume / 255;
+        level = alt
+          ? (0.28 + 0.22 * Math.pow(0.5 + 0.5 * Math.sin(t * 13.8), 2)) * themeAudio.volume
+          : mix(bassEnvelope[i], bassEnvelope[Math.min(i + 1, bassEnvelope.length - 1)], sample - i) * themeAudio.volume / 255;
         const start = previousThemeTime >= 0 && previousThemeTime <= t ? previousThemeTime : t - dt;
-        if (t - start < 0.5 && themeAccents.some(cue => start < cue && cue <= t)) {
+        const every = window.themeTrack?.shiftEvery || 7;
+        const cueHit = alt
+          ? (window.themeTrack.accents?.length ? window.themeTrack.accents.some(c => start < c && c <= t) : Math.floor(start / every) !== Math.floor(t / every))
+          : themeAccents.some(cue => start < cue && cue <= t);
+        if (t - start < 0.5 && cueHit) {
           rollFrom = currentCameraRoll;
           autoRollFrom = autoRoll;
           reshapeCastle();
@@ -4710,6 +4852,232 @@ window.addEventListener('load', () => {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && bd.classList.contains('open')) closeProject(); });
   // Castle Map project gates: land on Projects, then open that door
   document.querySelectorAll('[data-project]').forEach(b => b.addEventListener('click', () => setTimeout(() => openProject(Number(b.dataset.project)), 1100)));
+})();
+</script>
+<script>
+/* Two Infinity Castle themes: Theme I (default) and Theme II */
+(() => {
+  const audio = document.getElementById('castleAudio'); if (!audio) return;
+  const chips = [...document.querySelectorAll('.castle-track')], title = document.querySelector('.castle-title');
+  // Theme II: put the file next to index.html. Optional: add "accents: [seconds…]" to sync castle shifts to its beats.
+  const tracks = [
+    { name: 'Infinity Castle Theme', src: 'infinity-castle-theme.mp3' },
+    { name: 'Infinity Castle Theme II', src: 'infinity-castle-theme-2.mp3', accents: null, shiftEvery: 7 }
+  ];
+  let cur = 0;
+  window.themeTrack = { index: 0, ...tracks[0] };
+  function select(i) {
+    if (i === cur || !tracks[i]) return;
+    const wasPlaying = !audio.paused;
+    cur = i;
+    audio.src = tracks[i].src; audio.load();
+    if (title) title.textContent = tracks[i].name;
+    chips.forEach((c, k) => { c.classList.toggle('active', k === i); c.setAttribute('aria-pressed', String(k === i)); });
+    window.themeTrack = { index: i, ...tracks[i] };
+    try { previousThemeTime = -1; } catch {}
+    if (wasPlaying) audio.play().catch(() => {});
+    window.showToast?.('Now selected: ' + tracks[i].name, 2200);
+  }
+  chips.forEach((c, k) => c.addEventListener('click', () => select(k)));
+  audio.addEventListener('error', () => {
+    if (cur === 0) return;
+    select(0);
+    window.showToast?.('Theme II file not found — add infinity-castle-theme-2.mp3 next to this page. Back to Theme I.', 5000);
+  });
+})();
+</script>
+<script>
+/* Alive: door sound + light, chamber titles, cursor lantern, HUD pulses on every Biwa shift */
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement, body = document.body;
+
+  // 1. Door light beam + slide sound (sound only when SFX is on)
+  let ac;
+  function slideSound() {
+    if (typeof audioEnabled === 'undefined' || !audioEnabled) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      if (ac.state === 'suspended') ac.resume();
+      const t = ac.currentTime, len = Math.floor(ac.sampleRate * 0.5), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2;
+      f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1400, t + 0.45);
+      const g = ac.createGain(); g.gain.value = 0.22;
+      src.connect(f); f.connect(g); g.connect(ac.destination); src.start(t);
+      const o = ac.createOscillator(), og = ac.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(110, t + 0.38); o.frequency.exponentialRampToValueAtTime(48, t + 0.65);
+      og.gain.setValueAtTime(0.0001, t + 0.36); og.gain.exponentialRampToValueAtTime(0.32, t + 0.41); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.72);
+      o.connect(og); og.connect(ac.destination); o.start(t + 0.36); o.stop(t + 0.75);
+    } catch {}
+  }
+  document.querySelectorAll('.door-tile').forEach(tile => {
+    tile.insertAdjacentHTML('beforeend', '<i class="door-beam" aria-hidden="true"></i>');
+    let was = false;
+    new MutationObserver(() => { const on = tile.classList.contains('open'); if (on && !was) slideSound(); was = on; })
+      .observe(tile, { attributes: true, attributeFilter: ['class'] });
+  });
+
+  // 3. Cursor lantern
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    const L = document.createElement('div'); L.id = 'cursor-light'; L.setAttribute('aria-hidden', 'true'); body.appendChild(L);
+    let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+    addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; L.style.opacity = 1; }, { passive: true });
+    document.addEventListener('mouseleave', () => { L.style.opacity = 0; });
+    (function loop() {
+      x += (tx - x) * 0.14; y += (ty - y) * 0.14;
+      L.style.transform = `translate(${(x - 200).toFixed(1)}px,${(y - 200).toFixed(1)}px)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // 4. HUD + nav pulse on every castle shift (sound pluck or music beat)
+  if (!reduce && typeof reshapeCastle === 'function') {
+    const orig = reshapeCastle;
+    window.reshapeCastle = function () {
+      const r = orig.apply(this, arguments);
+      body.classList.remove('biwa-beat'); void body.offsetWidth; body.classList.add('biwa-beat');
+      clearTimeout(window.__beatT); window.__beatT = setTimeout(() => body.classList.remove('biwa-beat'), 750);
+      return r;
+    };
+  }
+})();
+</script>
+<script>
+/* Castle atmosphere: drifting embers + sakura petals around the camera */
+(() => {
+  if (typeof THREE === 'undefined' || typeof scene === 'undefined' || prefersReducedMotion) return;
+  const small = matchMedia('(max-width: 768px)').matches, R = 64;
+  const root = document.documentElement;
+  function system(count, color, size, rise, sway) {
+    const pos = new Float32Array(count * 3), seed = new Float32Array(count);
+    for (let i = 0; i < count; i++) {
+      pos[i * 3] = (Math.random() * 2 - 1) * R; pos[i * 3 + 1] = (Math.random() * 2 - 1) * R; pos[i * 3 + 2] = (Math.random() * 2 - 1) * R;
+      seed[i] = Math.random() * 6.28;
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: lanternGlow, color, size, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+    pts.frustumCulled = false; scene.add(pts);
+    return { pts, pos, seed, count, rise, sway };
+  }
+  const systems = [
+    system(small ? 90 : 190, 0xffa447, 2.4, 3.2, 1.6),   // rising embers
+    system(small ? 40 : 80, 0xffc3d0, 1.9, -2.4, 3.2)     // falling sakura petals
+  ];
+  let last = performance.now();
+  const draw = renderer.render.bind(renderer);
+  renderer.render = (sc, cam) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!root.classList.contains('perf-lite') && !root.classList.contains('simple-view')) {
+      const t = now / 1000;
+      for (const s of systems) {
+        const a = s.pos;
+        for (let i = 0; i < s.count; i++) {
+          const k = i * 3;
+          a[k] += Math.sin(t * 0.7 + s.seed[i]) * s.sway * dt;
+          a[k + 1] += s.rise * dt;
+          a[k + 2] += Math.cos(t * 0.6 + s.seed[i] * 1.7) * s.sway * dt;
+          if (a[k + 1] > R) a[k + 1] -= 2 * R; else if (a[k + 1] < -R) a[k + 1] += 2 * R;
+        }
+        s.pts.geometry.attributes.position.needsUpdate = true;
+        s.pts.position.copy(cam.position);
+      }
+    }
+    draw(sc, cam);
+  };
+})();
+</script>
+<script>
+/* Castle extras: a crimson moon that stays in view + drifting red sky lanterns */
+(() => {
+  if (typeof THREE === 'undefined' || typeof scene === 'undefined' || prefersReducedMotion) return;
+  const root = document.documentElement, small = matchMedia('(max-width: 768px)').matches;
+  // Moon: pinned to the camera's view (upper-left, far away) so it is always visible through the castle's gaps
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d'), g = x.createRadialGradient(128, 128, 10, 128, 128, 128);
+  g.addColorStop(0, 'rgba(255,236,200,1)'); g.addColorStop(0.3, 'rgba(255,200,140,1)'); g.addColorStop(0.36, 'rgba(255,120,80,.55)');
+  g.addColorStop(0.65, 'rgba(200,40,45,.18)'); g.addColorStop(1, 'rgba(120,20,30,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 256, 256);
+  const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), fog: false, transparent: true, depthWrite: false, opacity: 1 }));
+  moon.scale.set(120, 120, 1); scene.add(moon); window.__castleMoon = moon;
+  const fwd = new THREE.Vector3(), up = new THREE.Vector3(), right = new THREE.Vector3();
+  // Red sky lanterns drifting upward
+  const R = 80, count = small ? 10 : 22, pos = new Float32Array(count * 3), seed = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    do { pos[i * 3] = (Math.random() * 2 - 1) * R; pos[i * 3 + 1] = (Math.random() * 2 - 1) * R; pos[i * 3 + 2] = (Math.random() * 2 - 1) * R; }
+    while (Math.hypot(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]) < 22);
+    seed[i] = Math.random() * 6.28;
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const sky = new THREE.Points(geo, new THREE.PointsMaterial({ map: lanternGlow, color: 0xff5a3a, size: 8, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+  sky.frustumCulled = false; scene.add(sky);
+  let last = performance.now();
+  const draw = renderer.render.bind(renderer);
+  renderer.render = (sc, cam) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    cam.updateMatrixWorld();
+    const e = cam.matrixWorld.elements;
+    right.set(e[0], e[1], e[2]); up.set(e[4], e[5], e[6]); fwd.set(-e[8], -e[9], -e[10]);
+    moon.position.copy(cam.position).addScaledVector(fwd, 330).addScaledVector(up, 105).addScaledVector(right, -150);
+    const on = !root.classList.contains('perf-lite') && !root.classList.contains('simple-view');
+    sky.visible = on;
+    if (on) {
+      const t = now / 1000;
+      for (let i = 0; i < count; i++) {
+        const k = i * 3;
+        pos[k] += Math.sin(t * 0.4 + seed[i]) * 1.2 * dt; pos[k + 1] += 1.6 * dt; pos[k + 2] += Math.cos(t * 0.35 + seed[i]) * 1.2 * dt;
+        if (pos[k + 1] > R) pos[k + 1] -= 2 * R;
+      }
+      geo.attributes.position.needsUpdate = true;
+      sky.position.copy(cam.position);
+    }
+    draw(sc, cam);
+  };
+})();
+</script>
+<script>
+/* Day → night: the sky and fog shift from dawn to deep night as you travel chamber to chamber */
+(() => {
+  if (typeof THREE === 'undefined' || typeof scene === 'undefined' || prefersReducedMotion) return;
+  const keys = [0x2a1714, 0x5e3a24, 0x6a2d1c, 0x351626, 0x120a1c, 0x0a0612].map(h => new THREE.Color(h)); // dawn, day, golden hour, dusk, night, deep night
+  const moonOpacity = [0.45, 0.35, 0.6, 0.85, 1, 1];
+  const cur = scene.background.clone();
+  const sun = new THREE.Color(1, 0.88, 0.62), night = new THREE.Color(1, 0.72, 0.7), tint = new THREE.Color();
+  let last = performance.now(), mo = 0.45;
+  const draw = renderer.render.bind(renderer);
+  renderer.render = (sc, cam) => {
+    const now = performance.now(), dt = Math.min(0.05, (now - last) / 1000); last = now;
+    const i = Math.min(5, Number(document.querySelector('.nav-item.active')?.dataset.index || 0));
+    const k = 1 - Math.pow(0.35, dt); // eases over ~2s
+    cur.lerp(keys[i], k);
+    scene.background.copy(cur); scene.fog.color.copy(cur);
+    const m = window.__castleMoon;
+    if (m) {
+      mo += (moonOpacity[i] - mo) * k; m.material.opacity = mo;
+      tint.copy(sun).lerp(night, Math.min(1, (mo - 0.35) / 0.65)); m.material.color.copy(tint);
+    }
+    draw(sc, cam);
+  };
+})();
+</script>
+<script>
+/* Count-up numbers + stagger indexes for the new animations */
+(() => {
+  document.querySelectorAll('.ema-tags, .timeline').forEach(g => [...g.children].forEach((t, i) => t.style.setProperty('--i', i)));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const nums = [...document.querySelectorAll('.hero-proof b, .achievement-ribbon > span')].filter(e => /^\d+$/.test(e.textContent.trim()));
+  nums.forEach(e => { e.dataset.final = e.textContent.trim(); });
+  function count(el) {
+    const end = Number(el.dataset.final), t0 = performance.now();
+    (function f(n) { const p = Math.min(1, (n - t0) / 1300); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+  document.querySelectorAll('.shoji-panel').forEach(panel => {
+    const mine = nums.filter(n => panel.contains(n)); if (!mine.length) return;
+    let was = false;
+    new MutationObserver(() => { const on = panel.classList.contains('is-active'); if (on && !was) mine.forEach(count); was = on; })
+      .observe(panel, { attributes: true, attributeFilter: ['class'] });
+  });
 })();
 </script>
 </body>
