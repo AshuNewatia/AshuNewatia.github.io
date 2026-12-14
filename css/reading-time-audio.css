@@ -1,0 +1,6 @@
+.read-chip{display:inline-flex;align-items:center;gap:.3rem;margin-left:.8rem;padding:.12rem .55rem;border:1px solid rgba(255,190,112,.4);border-radius:999px;background:rgba(255,170,68,.08);color:var(--amber-bright);font:.6rem 'Share Tech Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;vertical-align:middle}
+.cp-silence{flex:none;width:30px;height:30px;padding:0;border-radius:50%;border:1px solid rgba(255,170,68,.45);background:rgba(255,170,68,.07);color:var(--parchment);font-size:.8rem;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.cp-silence:hover,.cp-silence:focus-visible{border-color:var(--amber-bright)}
+.cp-silence[aria-pressed="true"]{background:var(--crimson);border-color:var(--amber-bright);box-shadow:0 0 12px var(--crimson-glow)}
+@media (max-width:1100px){.castle-player.expanded .cp-silence{width:40px;height:40px;font-size:1rem}}
+@media (max-width:520px){.read-chip{margin:.35rem 0 0;display:flex;width:max-content}}

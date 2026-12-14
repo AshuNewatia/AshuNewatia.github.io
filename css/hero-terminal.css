@@ -1,0 +1,18 @@
+.hero-term{margin:.2rem 0 1.1rem;width:min(100%,560px);border:1px solid rgba(255,190,112,.45);border-radius:12px;background:linear-gradient(170deg,rgba(24,11,7,.88),rgba(8,4,4,.92));box-shadow:0 10px 28px #0009,0 0 22px rgba(255,164,58,.1);font:.74rem/1.5 'Share Tech Mono',monospace;color:var(--parchment);text-align:left;cursor:pointer;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.hero-term:hover,.hero-term:focus-visible{border-color:var(--amber-bright);box-shadow:0 10px 28px #0009,0 0 26px var(--amber-glow)}
+.ht-bar{display:flex;align-items:center;gap:.4rem;padding:.4rem .7rem;border-bottom:1px solid rgba(255,190,112,.22);background:rgba(255,170,68,.06);color:var(--amber);font-size:.62rem;letter-spacing:.08em}
+.ht-bar i{width:8px;height:8px;border-radius:50%;background:var(--crimson)}.ht-bar i:nth-child(2){background:var(--amber)}.ht-bar i:nth-child(3){background:#5fbf7a}
+.ht-bar span{flex:1;margin-left:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht-bar b{font-weight:400;color:rgba(246,236,215,.55);white-space:nowrap}.ht-bar kbd{font:inherit;padding:0 .35rem;border:1px solid rgba(255,190,112,.4);border-radius:4px;color:var(--amber-bright)}
+.ht-body{padding:.6rem .8rem .3rem;min-height:4.7rem}
+.ht-body p{margin:0;white-space:pre-wrap;word-break:break-word}
+.ht-prompt{color:var(--amber)}.ht-res{color:rgba(246,236,215,.8)}.ht-res.ok{color:#7fd69a}
+.ht-caret{display:inline-block;width:.5em;height:1em;margin-left:2px;vertical-align:-.15em;background:var(--amber-bright);animation:ht-blink 1s steps(1) infinite}
+@keyframes ht-blink{50%{opacity:0}}
+.ht-chips{display:flex;flex-wrap:wrap;gap:.35rem;padding:.4rem .8rem .7rem}
+.ht-chips button{min-height:34px;padding:0 .7rem;border:1px solid rgba(255,190,112,.4);border-radius:999px;background:rgba(255,170,68,.08);color:var(--parchment);font:inherit;font-size:.68rem;cursor:pointer}
+.ht-chips button:hover,.ht-chips button:focus-visible{border-color:var(--amber-bright);color:var(--amber-bright)}
+.ht-chips .ht-open{margin-left:auto;background:linear-gradient(135deg,var(--crimson),var(--crimson-dark));border-color:var(--amber);color:var(--amber-bright)}
+@media (max-width:760px){.hero-term{width:100%;font-size:.7rem}.ht-bar b{display:none}.ht-body{min-height:4.2rem}.ht-chips .ht-open{margin-left:0;flex:1 1 100%}.ht-chips button{min-height:40px}}
+@media (max-height:620px){.hero-term{display:none}}
+@media (prefers-reduced-motion:reduce){.ht-caret{animation:none}}

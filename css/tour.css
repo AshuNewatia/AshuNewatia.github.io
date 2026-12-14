@@ -1,0 +1,20 @@
+/* Recruiter Tour */
+#castle-tour{position:fixed;z-index:70;left:50%;bottom:calc(var(--safe-bottom,0px) + 5.6rem);width:min(620px,94vw);transform:translate(-50%,18px);opacity:0;visibility:hidden;padding:.75rem 1rem 1rem;border:1px solid rgba(255,190,112,.55);border-radius:16px;background:linear-gradient(170deg,rgba(26,12,8,.96),rgba(9,5,4,.97));box-shadow:0 18px 50px #000d,0 0 28px rgba(255,164,58,.16);color:var(--parchment,#f6ecd7);display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;transition:opacity .3s,transform .35s cubic-bezier(.3,1.2,.5,1),visibility 0s linear .35s}
+#castle-tour.open{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.tour-bar{grid-column:1/-1;height:3px;border-radius:3px;background:rgba(255,170,68,.18);overflow:hidden}
+.tour-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--crimson,#c21d24),var(--amber-bright,#ffd184));transition:width .1s linear}
+.tour-head{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.tour-step{font:.68rem 'Share Tech Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--amber,#ffaa44)}
+.tour-x{width:36px;height:36px;border:1px solid rgba(255,190,112,.4);border-radius:50%;background:none;color:var(--amber-bright,#ffd184);cursor:pointer}
+.tour-text{grid-column:1;margin:0;font-size:.92rem;line-height:1.6}
+.tour-ctl{grid-column:2;grid-row:3;display:flex;gap:.4rem;align-items:center}
+.tour-ctl button{width:44px;height:44px;border:1px solid rgba(255,190,112,.5);border-radius:50%;background:rgba(255,170,68,.1);color:var(--amber-bright,#ffd184);font-size:.85rem;cursor:pointer}
+.tour-ctl button:disabled{opacity:.35;cursor:default}
+.tour-ctl button:not(:disabled):hover,.tour-x:hover{border-color:var(--amber-bright,#ffd184)}
+.tour-cta{display:none;grid-column:1/-1;flex-wrap:wrap;gap:.45rem;margin-top:.3rem}
+#castle-tour.is-last .tour-cta{display:flex}
+.tour-link{display:inline-flex;align-items:center;min-height:44px;padding:0 .95rem;border:1px solid rgba(255,190,112,.5);border-radius:999px;background:rgba(255,170,68,.08);color:var(--parchment,#f6ecd7);font:.72rem 'Share Tech Mono',monospace;letter-spacing:.07em;text-decoration:none;cursor:pointer}
+.tour-link:first-child{background:linear-gradient(135deg,var(--crimson,#c21d24),var(--crimson-dark,#7a0e14));border-color:var(--amber,#ffaa44)}
+body.tour-on :is(.connect-dial,.back-to-top){opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:760px){#castle-tour{bottom:calc(var(--safe-bottom,0px) + 4.9rem);width:calc(100% - 16px);padding:.65rem .8rem .8rem}.tour-text{font-size:.85rem}body.tour-on .castle-player{opacity:0;visibility:hidden;pointer-events:none}}
+@media (prefers-reduced-motion:reduce){#castle-tour{transition:none}.tour-bar i{transition:none}}
