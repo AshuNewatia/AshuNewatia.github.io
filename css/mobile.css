@@ -104,6 +104,13 @@ button, .nav-item, .map-gate, .project-details summary { touch-action: manipulat
   }
 }
 
+/* Desktop HUD fix: connect-dial.js moves secondary controls into .hud-sheet
+   at every viewport size. Flatten that wrapper on desktop so its controls
+   participate in the HUD flex row; mobile keeps the collapsible quick menu. */
+@media (min-width: 761px) {
+  .hud-controls > .hud-sheet { display: contents; }
+}
+
 /* The JS builds these controls at runtime. They previously had no styling. */
 .hud-sheet { display: none; }
 #hud-more { display: none; }
