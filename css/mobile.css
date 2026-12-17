@@ -1,28 +1,232 @@
-# Ashu Newatia — Infinity Castle Portfolio
+/* ========================================================================== 
+   MOBILE / TABLET EXPERIENCE
+   Restored responsive layer. Keep this file as CSS (not project documentation).
+   ========================================================================== */
 
-```
-index.html                  page markup only (no inline CSS/JS except JSON-LD + three.js CDN tag)
-image.jpeg                  ← keep at the site root (favicon + og:image use this URL)
-css/
-  main.css                  base design system, panels, HUD, castle map, dialogs
-  mobile.css                phone dock, HUD overflow sheet, Connect speed-dial
-  player.css                compact music-player orb on small screens
-  terminal.css              castle terminal
-  hero-terminal.css         terminal teaser on the hero
-  reading-time-audio.css    read-time chips + "silence all" button
-  overlays.css              hides floating controls while a dialog is open
-  tour.css                  Recruiter Tour card
-js/
-  core/      webgl-fallback · castle-engine (3D scene, warpToSection) · shoji-transition
-  audio/     player · themes · player-memory (saved volume, fades, silence-all)
-  ui/        castle-map · navigation-search · help-shortcuts · embers-tilt · project-doors · alive-effects · count-up
-  scene/     atmosphere · moon-sky · day-night
-  features/  connect-dial · player-expand · terminal · hero-terminal · reading-time · overlay-coordinator · tour
-assets/audio/
-  biwa-pluck.mp3            (extracted from the old inline base64 string)
-  infinity-castle-theme.mp3     ← move your existing file here
-  infinity-castle-theme-2.mp3   ← move here (optional)
-```
+:root {
+  --mobile-gutter: clamp(14px, 4vw, 24px);
+  --mobile-dock-height: 58px;
+}
 
-Scripts and stylesheets load in the same order the old single file ran them, so behaviour is unchanged.
-Serve over http(s) or open index.html directly. Put `image.jpeg` next to `index.html`.
+html, body {
+  max-width: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+button, .nav-item, .map-gate, .project-details summary { touch-action: manipulation; }
+
+/* Tablet and compact laptop: prevent the HUD from compressing into itself. */
+@media (max-width: 1100px), (max-height: 540px) {
+  .hud-top {
+    z-index: 45;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: calc(var(--safe-top) + 8px) calc(var(--safe-right) + 12px) 6px calc(var(--safe-left) + 12px);
+  }
+
+  .hud-left { flex: 0 1 auto; min-width: 0; gap: 7px; }
+  .monogram { min-width: 0; max-width: 46vw; }
+  .monogram-text { min-width: 0; }
+  .monogram-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .control-room-trigger { min-width: 44px; min-height: 44px; padding: 7px 10px; }
+  .quick-find-trigger { min-width: 44px; min-height: 44px; justify-content: center; padding: 7px 10px; }
+  .hud-controls { flex: 0 0 auto; min-width: 0; gap: 5px; }
+  .hud-btn { min-width: 44px; min-height: 44px; padding: 0 9px; }
+
+  #panels-stage {
+    inset: calc(var(--safe-top) + 64px) calc(var(--safe-right) + 10px)
+      calc(var(--safe-bottom) + 76px) calc(var(--safe-left) + 10px);
+  }
+  .shoji-panel {
+    width: min(100%, 800px);
+    max-width: 100%;
+    max-height: 100%;
+    padding: clamp(16px, 3vw, 26px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .chamber-nav {
+    left: calc(var(--safe-left) + 10px);
+    right: calc(var(--safe-right) + 154px);
+    bottom: calc(var(--safe-bottom) + 9px);
+    z-index: 44;
+    display: flex;
+    width: auto;
+    max-width: none;
+    min-height: 48px;
+    gap: 3px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    justify-content: flex-start;
+    align-items: center;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .chamber-nav::-webkit-scrollbar { display: none; }
+  .nav-item { flex: 0 0 42px; width: 42px; min-width: 42px; min-height: 42px; height: 42px; padding: 0; justify-content: center; }
+  .nav-item .nav-text { display: none; }
+
+  .castle-player {
+    z-index: 46;
+    right: calc(var(--safe-right) + 10px);
+    bottom: calc(var(--safe-bottom) + 9px);
+  }
+
+  .connect-dial { display: block; right: calc(var(--safe-right) + 12px); bottom: calc(var(--safe-bottom) + 70px); }
+  .hero-proof { width: 100%; max-width: 100%; flex-wrap: wrap; }
+  .hero-actions { flex-wrap: wrap; }
+  .hero-actions > * { max-width: 100%; }
+  .architecture-strip { flex-wrap: wrap; }
+  .ema-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .door-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .castle-map-backdrop, .quick-find-backdrop, .help-backdrop {
+    padding: max(10px, var(--safe-top)) max(10px, var(--safe-right))
+      max(10px, var(--safe-bottom)) max(10px, var(--safe-left));
+  }
+  .castle-map, .quick-find-dialog, .help-dialog {
+    width: 100%;
+    max-width: 760px;
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 20px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* The JS builds these controls at runtime. They previously had no styling. */
+.hud-sheet { display: none; }
+#hud-more { display: none; }
+.connect-dial { display: none; position: fixed; z-index: 43; right: max(16px, var(--safe-right)); bottom: calc(var(--safe-bottom) + 76px); }
+.cd-items { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-bottom: 10px; opacity: 0; visibility: hidden; transform: translateY(8px) scale(.96); transform-origin: bottom right; transition: opacity .2s, transform .2s, visibility .2s; }
+.connect-dial.open .cd-items { opacity: 1; visibility: visible; transform: none; }
+.cd-item { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; border: 1px solid rgba(255,190,112,.38); border-radius: 999px; background: rgba(18,9,6,.96); color: #ffe7c5; text-decoration: none; font: 600 .65rem 'Share Tech Mono', monospace; letter-spacing: .08em; box-shadow: 0 8px 24px #0009; cursor: pointer; white-space: nowrap; }
+.cd-item i { font-style: normal; color: var(--amber-bright); font-size: 1rem; }
+.cd-fab { display: grid; place-items: center; width: 48px; height: 48px; margin-left: auto; border: 1px solid var(--amber); border-radius: 50%; background: linear-gradient(145deg, #5a2011, #170906); color: var(--amber-bright); font-size: 1.2rem; box-shadow: 0 0 20px var(--amber-glow), 0 8px 22px #000a; cursor: pointer; }
+.connect-dial.open .cd-fab { background: #32130d; transform: rotate(45deg); }
+
+@media (max-width: 760px) {
+  .hud-top { align-items: center; }
+  .monogram { padding: 3px; }
+  .monogram-icon { width: 32px; height: 32px; }
+  .monogram-text { display: none; }
+  .control-room-trigger { padding: 0 10px; }
+  .quick-find-trigger { padding: 0 10px; }
+  .hud-controls { position: relative; display: flex; align-items: center; }
+  .hud-controls > :is(.hud-btn, .hud-group, .hud-sheet) { display: none !important; }
+  .hud-controls > .biwa-btn, .hud-controls > #hud-more { display: inline-flex !important; }
+  #hud-more { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid rgba(255,190,112,.38); border-radius: 999px; background: rgba(15,7,5,.92); color: var(--amber-bright); font-size: 1.25rem; cursor: pointer; }
+  .hud-controls.open > .hud-sheet {
+    position: fixed;
+    z-index: 90;
+    top: calc(var(--safe-top) + 60px);
+    right: calc(var(--safe-right) + 10px);
+    display: flex !important;
+    flex-direction: column;
+    gap: 7px;
+    width: min(260px, calc(100vw - 24px));
+    padding: 10px;
+    border: 1px solid rgba(255,190,112,.42);
+    border-radius: 12px;
+    background: rgba(12,6,5,.97);
+    box-shadow: 0 18px 50px #000c, 0 0 24px rgba(255,170,68,.12);
+    backdrop-filter: blur(16px);
+  }
+  .hud-controls.open > .hud-sheet .hud-btn,
+  .hud-controls.open > .hud-sheet .hud-group { display: flex !important; width: 100%; min-height: 44px; justify-content: flex-start; }
+  .hud-controls.open > .hud-sheet .hud-group { gap: 6px; }
+  .hud-controls.open > .hud-sheet .hud-group .hud-btn { width: auto; flex: 1; }
+  .hud-controls.open > .hud-sheet .hud-label,
+  .hud-controls.open > .hud-sheet #auto-scroll-label,
+  .hud-controls.open > .hud-sheet #cards-toggle-label { display: inline !important; }
+
+  .chamber-nav {
+    left: calc(var(--safe-left) + 8px);
+    right: calc(var(--safe-right) + 66px);
+    bottom: calc(var(--safe-bottom) + 8px);
+    min-height: 48px;
+    gap: 1px;
+    padding: 3px;
+  }
+  .nav-item { flex-basis: 39px; width: 39px; min-width: 39px; height: 40px; min-height: 40px; }
+  .castle-player { width: 50px; height: 50px; min-width: 50px; min-height: 50px; right: calc(var(--safe-right) + 8px); bottom: calc(var(--safe-bottom) + 8px); }
+  .castle-toggle-btn { width: 44px; height: 44px; }
+  .connect-dial { right: calc(var(--safe-right) + 12px); bottom: calc(var(--safe-bottom) + 70px); }
+  .cd-fab { width: 44px; height: 44px; }
+
+  #panels-stage { inset: calc(var(--safe-top) + 58px) 8px calc(var(--safe-bottom) + 68px) 8px; }
+  .shoji-panel { padding: 17px 15px; border-radius: 8px; }
+  .section-heading { font-size: clamp(1.45rem, 7vw, 2rem); line-height: 1.2; overflow-wrap: anywhere; }
+  .section-intro, .about-bio, .hero-desc { font-size: .86rem; line-height: 1.7; }
+  .hero-title { font-size: clamp(2.15rem, 10.5vw, 3.2rem); line-height: 1.08; overflow-wrap: anywhere; }
+  .hero-subtitle { font-size: clamp(.95rem, 4.3vw, 1.15rem); }
+  .hero-proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; padding: 10px 0; }
+  .hero-proof span { min-width: 0; }
+  .hero-proof b { font-size: .95rem; }
+  .hero-proof small { font-size: .5rem; letter-spacing: .04em; line-height: 1.35; }
+  .hero-proof i { display: none; }
+  .hero-actions { align-items: stretch; gap: 8px; }
+  .hero-actions .btn-primary, .hero-actions .btn-ghost { min-height: 46px; justify-content: center; }
+  .hero-actions .scroll-cue { flex-basis: 100%; }
+  .availability-chip { max-width: 100%; white-space: normal; line-height: 1.5; }
+
+  .ema-grid, .contact-grid, .door-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .ema-plaque, .lantern-card, .gate-link { min-width: 0; padding: 14px; }
+  .ema-tags { gap: 6px; }
+  .ema-tag { max-width: 100%; overflow-wrap: anywhere; }
+  .door-tile { min-height: 150px; height: auto; }
+  .project-detail-body { grid-template-columns: minmax(0, 1fr); }
+  .architecture-strip { justify-content: flex-start; gap: 5px; }
+  .architecture-strip span { max-width: 100%; overflow-wrap: anywhere; }
+  .timeline { gap: 9px; }
+  .tl-item { min-width: 0; padding: 12px; }
+  .achievement-ribbon { grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+  .contact-cta { width: 100%; padding: 14px; }
+  .contact-cta .cta-actions { width: 100%; align-items: stretch; }
+  .contact-cta .cta-actions > * { max-width: 100%; }
+  .gate-handle { overflow-wrap: anywhere; }
+
+  .map-head { gap: 8px; }
+  .map-kicker, .map-foot { font-size: .55rem; letter-spacing: .1em; line-height: 1.5; }
+  .map-title { font-size: 1.35rem; }
+  .map-subtitle { font-size: .78rem; }
+  .map-destinations { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .map-gate { min-height: 88px; padding: 13px; }
+  .map-gate strong { font-size: .95rem; }
+  .quick-find-dialog, .help-dialog { padding: 14px; }
+  .quick-find-results { max-height: 52dvh; overflow-y: auto; }
+  #castle-tour { bottom: calc(var(--safe-bottom) + 66px); }
+  .back-to-top { right: calc(var(--safe-right) + 12px); bottom: calc(var(--safe-bottom) + 126px); }
+}
+
+@media (max-width: 380px) {
+  .hud-left { gap: 4px; }
+  .control-room-trigger, .quick-find-trigger { min-width: 40px; width: 40px; padding: 0; }
+  .hud-controls { gap: 3px; }
+  .hud-btn, #hud-more { min-width: 40px; width: 40px; min-height: 40px; height: 40px; }
+  .chamber-nav { right: calc(var(--safe-right) + 62px); }
+  .nav-item { flex-basis: 35px; width: 35px; min-width: 35px; }
+  .hero-proof { gap: 4px; }
+  .hero-proof small { font-size: .46rem; }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  #panels-stage { inset: calc(var(--safe-top) + 54px) 8px calc(var(--safe-bottom) + 62px) 8px; }
+  .shoji-panel { padding: 12px 16px; }
+  .hero-title { font-size: clamp(1.8rem, 6vw, 2.6rem); }
+  .castle-map, .quick-find-dialog, .help-dialog { max-height: calc(100dvh - 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-items, .cd-fab, .hud-sheet { transition: none !important; }
+}

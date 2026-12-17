@@ -192,17 +192,31 @@ const simpleOn = () => document.documentElement.classList.contains('simple-view'
       preloaderBar.style.width = '100%';
       preloaderHint.textContent = 'GATES OPENING...';
 
-      if (userClicked) {
-        setAudioState(true, false);
-        lastBiwaPulseElapsed = clock.elapsedTime;
-        playBiwaPluck();
-        const playerBtn = document.getElementById('castleToggleBtn');
-        const castleAudioEl = document.getElementById('castleAudio');
-        if (castleAudioEl && castleAudioEl.paused) {
-          if (playerBtn) playerBtn.click();
-          else castleAudioEl.play().catch(() => {});
-        }
-      }
+      
+if (userClicked) {
+  // Enable castle sound effects
+  setAudioState(true, false);
+
+  lastBiwaPulseElapsed = clock.elapsedTime;
+  playBiwaPluck();
+
+  // Automatically start Infinity Castle background music
+  const castleAudioEl = document.getElementById('castleAudio');
+
+  if (castleAudioEl && castleAudioEl.paused) {
+    castleAudioEl.volume = 0.8;
+    castleAudioEl.muted = false;
+
+    castleAudioEl.play().catch(error => {
+      console.warn('Music autoplay was blocked:', error);
+      window.showToast?.(
+        'Tap the music button to start the theme.',
+        3000
+      );
+    });
+  }
+}
+
 
       preloader.classList.add('opened');
       document.body.classList.add('entered');
